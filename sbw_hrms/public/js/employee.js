@@ -42,11 +42,25 @@ frappe.ui.form.on('Employee', {
         }
 
 
-        // if (frm.doc.user_id) {
-            
-        //     // Create User Permission entry
-        //     createUserPermission(frm, user_id);
-        // }
+
+
+        frappe.call({
+            method: 'frappe.client.get_value',
+            args: {
+                doctype: 'Designation',
+                filters: { 'name': frm.doc.designation },
+                fieldname: 'custom_is_salesperson'
+            },
+            callback: function (r) {
+                if (r.message && r.message.custom_is_salesperson) {
+                    // If custom_is_salesperson is ticked and personal_email is available
+                    if (frm.doc.user_id) {
+                        // Create User Permission entry
+                        createUserPermission(frm);
+                    }
+                }
+            }
+        });
     },
     onload: function (frm) {
         // Initialize the _old_reports_to property
@@ -56,33 +70,28 @@ frappe.ui.form.on('Employee', {
 });
 
 
-// function generateUserIdFromEmail(email) {
-//     // Implement the logic to generate user_id from email
-//     // For example, you might use the email itself or some other logic
-//     return email;
-// }
+function createUserPermission(frm) {
+    var sales_person_name = frm.doc.first_name; 
+    var user_id = frm.doc.user_id; // Assuming first_name is used as sales_person_name
+    
 
-
-// function createUserPermission(frm, user_id) {
-//     var sales_person_name = frm.doc.first_name; // Assuming first_name is used as sales_person_name
-
-//     frappe.call({
-//         method: 'frappe.client.insert',
-//         args: {
-//             doc: {
-//                 doctype: 'User Permission',
-//                 user: user_id,
-//                 allow: 'Sales Person',
-//                 for_value: sales_person_name
-//             }
-//         },
-//         callback: function (r) {
-//             if (r.message) {
-//                 frappe.msgprint(__('User Permission entry created successfully.'));
-//             }
-//         }
-//     });
-// }
+    frappe.call({
+        method: 'frappe.client.insert',
+        args: {
+            doc: {
+                doctype: 'User Permission',
+                user: user_id,
+                allow: 'Sales Person',
+                for_value: sales_person_name
+            }
+        },
+        callback: function (r) {
+            if (r.message) {
+                frappe.show_alert(__('User Permission created successfully.'));
+            }
+        }
+    });
+}
 
 
 
