@@ -25,7 +25,7 @@ frappe.ui.form.on('Employee', {
         };
     },
     after_save: function (frm) {
-        // First, check if the employee is linked with a Sales Person
+
         checkIfEmployeeLinkedWithSalesPerson(frm, function (isLinked) {
             if (isLinked) {
                 console.log("Sales Person already exists for this employee.");
@@ -34,64 +34,25 @@ frappe.ui.form.on('Employee', {
             }
         });
 
-        // Update the parent Sales Person only if `reports_to` has changed
+
         if (frm.doc.reports_to !== frm._old_reports_to) {
             updateParentSalesPerson(frm);
-            // Update the old_reports_to to the new value after processing
+
             frm._old_reports_to = frm.doc.reports_to;
         }
 
-
-
-
-        frappe.call({
-            method: 'frappe.client.get_value',
-            args: {
-                doctype: 'Designation',
-                filters: { 'name': frm.doc.designation },
-                fieldname: 'custom_is_salesperson'
-            },
-            callback: function (r) {
-                if (r.message && r.message.custom_is_salesperson) {
-                    // If custom_is_salesperson is ticked and personal_email is available
-                    if (frm.doc.user_id) {
-                        // Create User Permission entry
-                        createUserPermission(frm);
-                    }
-                }
-            }
-        });
     },
+
+
+
     onload: function (frm) {
-        // Initialize the _old_reports_to property
+
         frm._old_reports_to = frm.doc.reports_to;
+
     }
-    
+
 });
 
-
-function createUserPermission(frm) {
-    var sales_person_name = frm.doc.first_name; 
-    var user_id = frm.doc.user_id; // Assuming first_name is used as sales_person_name
-    
-
-    frappe.call({
-        method: 'frappe.client.insert',
-        args: {
-            doc: {
-                doctype: 'User Permission',
-                user: user_id,
-                allow: 'Sales Person',
-                for_value: sales_person_name
-            }
-        },
-        callback: function (r) {
-            if (r.message) {
-                frappe.show_alert(__('User Permission created successfully.'));
-            }
-        }
-    });
-}
 
 
 
@@ -99,7 +60,7 @@ function updateParentSalesPerson(frm) {
     var reports_to = frm.doc.reports_to;
 
     if (reports_to) {
-        // Fetch the Sales Person name corresponding to the reports_to employee
+
         frappe.call({
             method: 'frappe.client.get_list',
             args: {
@@ -111,7 +72,6 @@ function updateParentSalesPerson(frm) {
                 if (r.message && r.message.length > 0) {
                     var new_parent_sales_person = r.message[0].name;
 
-                    // Now update the existing Sales Person entry for this employee
                     frappe.call({
                         method: 'frappe.client.get_list',
                         args: {
@@ -123,7 +83,7 @@ function updateParentSalesPerson(frm) {
                             if (r.message && r.message.length > 0) {
                                 var sales_person_name = r.message[0].name;
 
-                                // Update the parent_sales_person field
+
                                 frappe.call({
                                     method: 'frappe.client.set_value',
                                     args: {
@@ -159,10 +119,10 @@ function checkIfEmployeeLinkedWithSalesPerson(frm, callback) {
         },
         callback: function (r) {
             if (r.message && r.message.name) {
-                // If a Sales Person is found, pass true to the callback
+
                 callback(true);
             } else {
-                // If no Sales Person is found, pass false to the callback
+
                 callback(false);
             }
         }
@@ -182,9 +142,9 @@ function checkAndCreateSalesPerson(frm) {
             },
             callback: function (r) {
                 if (r.message && r.message.custom_is_salesperson) {
-                    // Fetch parent sales person if exists
+
                     getParentSalesPerson(frm, function (parent_sales_person) {
-                        // Create new Sales Person entry with 'is_group' based on 'custom_is_parent_sales_person'
+
                         createSalesPerson(frm, parent_sales_person, r.message.custom_is_parent_sales_person);
                     });
                 }
@@ -203,10 +163,10 @@ function getParentSalesPerson(frm, callback) {
         },
         callback: function (r) {
             if (r.message && r.message.length > 0) {
-                // If a Sales Person with the employee field matching exists, use it as parent_sales_person
+
                 callback(r.message[0].name);
             } else {
-                // Handle case where no matching Sales Person is found
+
                 callback(null);
             }
         }
@@ -220,18 +180,58 @@ function createSalesPerson(frm, parent_sales_person, is_parent_sales_person) {
             doc: {
                 doctype: 'Sales Person',
                 sales_person_name: frm.doc.first_name,
-                parent_sales_person: parent_sales_person || '', // Handle if no parent_sales_person found
+                parent_sales_person: parent_sales_person || '',
                 employee: frm.doc.name,
-                is_group: is_parent_sales_person ? 1 : 0 // Set 'is_group' based on 'custom_is_parent_sales_person'
+                is_group: is_parent_sales_person ? 1 : 0
             }
         },
         callback: function (r) {
             if (r.message) {
-                frappe.show_alert(__('Sales Person record created successfully.'));
-            }   
+                frappe.show_alert(__('Sales Person record reated successfully.'));
+                createUserPermission(frm);
+            }
         }
     });
 }
+
+
+function createUserPermission(frm) {
+
+    frappe.call({
+        method: 'frappe.client.get_value',
+        args: {
+            doctype: 'Designation',
+            filters: { 'name': frm.doc.designation },
+            fieldname: 'custom_is_salesperson'
+        },
+        callback: function (r) {
+            if (r.message && r.message.custom_is_salesperson) {
+
+                frappe.call({
+                    method: 'frappe.client.insert',
+                    args: {
+                        doc: {
+                            doctype: 'User Permission',
+                            user: frm.doc.user_id,
+                            allow: 'Sales Person',
+                            for_value: frm.doc.first_name
+                        }
+                    },
+                    callback: function (r) {
+                        if (r.message) {
+                            frappe.msgprint(__('User Permission entry created successfully.'));
+                        }
+                    }
+                });
+            } else {
+
+                console.log("Designation does not have 'custom_is_salesperson' ticked. No User Permission created.");
+            }
+        }
+    });
+}
+
+
 function handleCountrySelection(frm) {
     var country_value = frm.doc.custom_country;
 
