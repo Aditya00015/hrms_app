@@ -130,9 +130,9 @@ doctype_js = {"Employee" : "public/js/employee.js"}
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+	"Employee Checkin": "sbw_hrms.public.py.employeeCheckin.CustomEmployeeCheckin"
+}
 
 # Document Events
 # ---------------
@@ -244,9 +244,9 @@ doctype_js = {"Employee" : "public/js/employee.js"}
 # }
 
 
-fixtures = [{
-    "dt": "Custom Field",
-    "filters": [
-        ["module", "=", "sbw hrms"]
-    ]
-}]
+# fixtures = [{
+#     "dt": "Custom Field",
+#     "filters": [
+#         ["module", "=", "sbw hrms"]
+#     ]
+# }]
