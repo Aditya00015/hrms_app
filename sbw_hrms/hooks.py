@@ -245,7 +245,7 @@ override_doctype_class = {
 
 
 # fixtures = [{
-#     "dt": "Custom Field",
+#     "dt": "Property Setter",
 #     "filters": [
 #         ["module", "=", "sbw hrms"]
 #     ]
