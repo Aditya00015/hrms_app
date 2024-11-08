@@ -1,12 +1,29 @@
 import frappe
 from frappe.model.document import Document
 from frappe import _
-from hrms.hr.doctype.employee_checkin import employee_checkin
+import ast
 
 class CustomEmployeeCheckin(Document):
     def before_save(self):
         employee_branch = frappe.db.get_value("Employee", self.employee, "branch")
-        branch_lat = frappe.db.get_value("Branch", employee_branch, "custom_latitude")
-        branch_lng = frappe.db.get_value("Branch", employee_branch, "custom_longitude")
-        if self.latitude != float(branch_lat) and self.longitude != float(branch_lng):
-            frappe.throw("Latitude & Longitude are not matching!")
+        predefined_coordinates_str = frappe.db.get_value("Branch", employee_branch, "custom_latitudes_and_longitudes")
+        predefined_coordinates = ast.literal_eval(predefined_coordinates_str) if predefined_coordinates_str else []
+        if self.latitude is None or self.longitude is None:
+            frappe.msgprint(_("Error: Employee's latitude or longitude is None. Cannot perform the comparison."))
+            return
+        tolerance = 0.0001  
+        match_found = False
+        for lat, lng in predefined_coordinates:
+            if lat is None or lng is None:
+                frappe.msgprint(_("Error: Invalid coordinates found in predefined location."))
+                continue
+            if abs(self.latitude - lat) < tolerance and abs(self.longitude - lng) < tolerance:
+                match_found = True
+                break
+        if not match_found:
+            if self.log_type == "IN":
+                frappe.msgprint(_("Error: You have checked in from outside the preferred location."))
+            elif self.log_type == "OUT":
+                frappe.msgprint(_("Error: You have checked out from outside the preferred location."))
+            else:
+                frappe.msgprint(_("Checkin Error: You are not within the Branch location."))
