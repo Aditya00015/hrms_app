@@ -1,10 +1,10 @@
 import frappe
-from frappe.model.document import Document
 from frappe import _
 import ast
+from hrms.hr.doctype.employee_checkin.employee_checkin import EmployeeCheckin
 
-class CustomEmployeeCheckin(Document):
-    def before_save(self):
+class CustomEmployeeCheckin(EmployeeCheckin):
+    def validate(self):
         employee_branch = frappe.db.get_value("Employee", self.employee, "branch")
         predefined_coordinates_str = frappe.db.get_value("Branch", employee_branch, "custom_latitudes_and_longitudes")
         predefined_coordinates = ast.literal_eval(predefined_coordinates_str) if predefined_coordinates_str else []
@@ -27,3 +27,5 @@ class CustomEmployeeCheckin(Document):
                 frappe.msgprint(_("Error: You have checked out from outside the preferred location."))
             else:
                 frappe.msgprint(_("Checkin Error: You are not within the Branch location."))
+        super(CustomEmployeeCheckin, self).validate()
+        
