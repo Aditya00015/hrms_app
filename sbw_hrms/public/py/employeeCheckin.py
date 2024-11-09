@@ -2,13 +2,10 @@ import frappe
 from frappe import _
 import ast
 from frappe.model.document import Document
-from hrms.hr.utils import (
-	set_geolocation_from_coordinates,
-)
 
 
 class CustomEmployeeCheckin(Document):
-    def validate(self):
+    def after_insert(self):
         employee_branch = frappe.db.get_value("Employee", self.employee, "branch")
         predefined_coordinates_str = frappe.db.get_value("Branch", employee_branch, "custom_latitudes_and_longitudes")
         predefined_coordinates = ast.literal_eval(predefined_coordinates_str) if predefined_coordinates_str else []
@@ -31,10 +28,4 @@ class CustomEmployeeCheckin(Document):
                 frappe.msgprint(_("Error: You have checked out from outside the preferred location."))
             else:
                 frappe.msgprint(_("Checkin Error: You are not within the Branch location."))
-        self.set_geolocation()
-
-
-    @frappe.whitelist()
-    def set_geolocation(self):
-        set_geolocation_from_coordinates(self)
         
