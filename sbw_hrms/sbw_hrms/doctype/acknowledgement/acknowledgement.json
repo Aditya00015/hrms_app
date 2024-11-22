@@ -1,0 +1,83 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-22 11:25:28.714179",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "acknowledgement_title",
+  "acknowledgement_text",
+  "section_break_dewf",
+  "acknowledgement_status",
+  "button_text",
+  "column_break_oyvc",
+  "activation_date",
+  "deactivation_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "acknowledgement_title",
+   "fieldtype": "Data",
+   "label": "Acknowledgement Title"
+  },
+  {
+   "fieldname": "acknowledgement_text",
+   "fieldtype": "Text",
+   "label": "Acknowledgement Text"
+  },
+  {
+   "fieldname": "section_break_dewf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "acknowledgement_status",
+   "fieldtype": "Select",
+   "label": "Acknowledgement Status",
+   "options": "\nActive\nDeActive"
+  },
+  {
+   "fieldname": "button_text",
+   "fieldtype": "Data",
+   "label": "Button Text"
+  },
+  {
+   "fieldname": "column_break_oyvc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activation_date",
+   "fieldtype": "Date",
+   "label": "Activation Date",
+   "mandatory_depends_on": "eval:doc.acknowledgement_status == \"Active\""
+  },
+  {
+   "fieldname": "deactivation_date",
+   "fieldtype": "Date",
+   "label": "DeActivation Date"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-11-22 11:27:42.079493",
+ "modified_by": "Administrator",
+ "module": "sbw hrms",
+ "name": "Acknowledgement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
