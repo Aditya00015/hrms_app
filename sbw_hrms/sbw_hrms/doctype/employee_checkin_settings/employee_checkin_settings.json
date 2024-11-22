@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-12 10:25:14.072585",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "geolocation_tolerance",
+  "none_branch_latitude_and_longtitude",
+  "check_in_error_outside_branch_location",
+  "check_out_error_outside_branch_location"
+ ],
+ "fields": [
+  {
+   "default": "0.001",
+   "description": "Tolerance value for employee check-in locations",
+   "fieldname": "geolocation_tolerance",
+   "fieldtype": "Float",
+   "label": "Geolocation Tolerance",
+   "precision": "4"
+  },
+  {
+   "default": "Error: No coordinates found in predefined location.",
+   "description": "Error message to show if branch`s latitude or longitude is None",
+   "fieldname": "none_branch_latitude_and_longtitude",
+   "fieldtype": "Data",
+   "label": "None Branch Latitude and Longtitude"
+  },
+  {
+   "default": "Error: You have checked in from outside the Branch location.",
+   "description": "Employee Checks in from outside the Branch location",
+   "fieldname": "check_in_error_outside_branch_location",
+   "fieldtype": "Data",
+   "label": "Check In Error Outside Branch Location"
+  },
+  {
+   "default": "Error: You have checked Out from outside the Branch location.",
+   "description": "Employee Checks Out from outside the Branch location",
+   "fieldname": "check_out_error_outside_branch_location",
+   "fieldtype": "Data",
+   "label": "Check Out Error Outside Branch Location"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-11-12 10:56:52.154296",
+ "modified_by": "Administrator",
+ "module": "sbw hrms",
+ "name": "Employee Checkin Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
