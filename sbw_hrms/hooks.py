@@ -244,9 +244,11 @@ override_doctype_class = {
 # }
 
 
-# fixtures = [{
-#     "dt": "Property Setter",
-#     "filters": [
-#         ["module", "=", "sbw hrms"]
-#     ]
-# }]
+fixtures = [{
+    # "dt": "Property Setter",
+    # "filters": [
+    #     ["module", "=", "sbw hrms"]
+    # ]
+	# {
+        "dt": "Letter Head"
+}]
