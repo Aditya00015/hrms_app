@@ -251,4 +251,16 @@ fixtures = [{
     # ]
 	# {
         "dt": "Letter Head"
-}]
+},
+{
+        "dt": "Workflow",
+       
+    },
+        {
+        "dt": "Workflow Action Master",
+       
+    },
+      {
+        "dt": "Workflow State",
+       
+    }]
