@@ -1,0 +1,24 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Job Offer",
+  "enabled": 1,
+  "modified": "2025-01-02 19:01:15.256243",
+  "module": "sbw hrms",
+  "name": "Go to Employee Onboarding Button",
+  "script": "frappe.ui.form.on('Job Offer', {\n    refresh: function(frm) {\n        console.log(frm.doc.name)\n        if (frm.doc.docstatus === 1 && frm.doc.status === 'Accepted') {\n            frm.add_custom_button('Create Employee Onboarding', function() {\n                frappe.new_doc('Employee Onboarding', {\n                    job_applicant: frm.doc.job_applicant, // Map employee name\n                    job_offer: frm.doc.name, // Map department if available\n                });\n            },); // Optional group for organizing buttons\n        }\n    }\n});\n",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Job Offer",
+  "enabled": 1,
+  "modified": "2025-01-02 19:01:41.213281",
+  "module": "sbw hrms",
+  "name": "Hide Button",
+  "script": "frappe.ui.form.on('Job Offer', {\n    refresh: function(frm) {\n        if (frm.doc.status === 'Accepted') {  // Check if the document is submitted\n            frm.remove_custom_button('Create Employee'); // Replace with the exact label of the button\n        }\n    }\n});\n",
+  "view": "Form"
+ }
+]

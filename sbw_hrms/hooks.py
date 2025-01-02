@@ -43,11 +43,15 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-doctype_js = {"Employee" : "public/js/employee.js", "Branch" : "public/js/branch.js"}
+doctype_js = {
+    "Employee": "public/js/employee.js",
+    "Branch": "public/js/branch.js",
+    "Appointment": "public/js/appointment.js",
+}
 
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
-# doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
+doctype_calendar_js = {"Appointment": "public/js/appointment_calendar.js"}
 
 # Svg Icons
 # ------------------
@@ -131,7 +135,8 @@ doctype_js = {"Employee" : "public/js/employee.js", "Branch" : "public/js/branch
 # Override standard doctype classes
 
 override_doctype_class = {
-	"Employee Checkin": "sbw_hrms.public.py.employeeCheckin.CustomEmployeeCheckin"
+    "Employee Checkin": "sbw_hrms.public.py.employeeCheckin.CustomEmployeeCheckin",
+    "Appointment": "sbw_hrms.public.py.appointment.customAppointment",
 }
 
 # Document Events
@@ -244,23 +249,17 @@ override_doctype_class = {
 # }
 
 
-fixtures = [{
-    # "dt": "Property Setter",
-    # "filters": [
-    #     ["module", "=", "sbw hrms"]
-    # ]
-	# {
-        "dt": "Letter Head"
-},
-{
+fixtures = [
+    {"dt": "Property Setter", "filters": [["module", "=", "sbw hrms"]]},
+    {"dt": "Client Script", "filters": [["module", "=", "sbw hrms"]]},
+    {"dt": "Letter Head"},
+    {
         "dt": "Workflow",
-       
     },
-        {
+    {
         "dt": "Workflow Action Master",
-       
     },
-      {
+    {
         "dt": "Workflow State",
-       
-    }]
+    },
+]

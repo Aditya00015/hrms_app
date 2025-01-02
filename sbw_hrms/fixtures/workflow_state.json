@@ -30,6 +30,15 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2024-12-25 14:51:56.437192",
+  "name": "Cancelled",
+  "style": "",
+  "workflow_state_name": "Cancelled"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2024-12-25 14:51:10.267622",
   "name": "Draft",
   "style": "",
@@ -48,9 +57,18 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2024-12-25 14:51:56.437192",
-  "name": "Cancelled",
+  "modified": "2025-01-02 15:34:16.728852",
+  "name": "Open",
   "style": "",
-  "workflow_state_name": "Cancelled"
+  "workflow_state_name": "Open"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-01-02 15:35:13.188901",
+  "name": "Scheduled",
+  "style": "",
+  "workflow_state_name": "Scheduled"
  }
 ]
