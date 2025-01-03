@@ -2,6 +2,32 @@ frappe.ui.form.on('Appointment', {
     custom_attendees: function (frm) {
         toggle_attendees_table(frm);
     },
+    after_workflow_action: function (frm) {
+        if (frm.doc.workflow_state === "Visitor Checkin") {
+            const currentTime = frappe.datetime.now_datetime();
+            frm.set_value("custom_visitor_checkin", currentTime);
+    
+            frm.save();
+        } 
+        else if (frm.doc.workflow_state === "Closed") {
+            const currentTime = frappe.datetime.now_datetime();
+            frm.set_value("custom_visitor_checkout", currentTime);    
+            // frm.set_value("status", "Closed");
+            frm.save(); 
+        } else if (frm.doc.workflow_state === "Approved") {
+            frm.set_df_property("custom_rfid_no", 'reqd', 1);
+            frm.refresh_field("custom_rfid_no")
+            frm.save()
+        }
+    },
+    refresh:function(frm){
+        if (frm.doc.workflow_state === "Approved" || frm.doc.workflow_state === "Visitor Checkin"  || frm.doc.workflow_state === "Visitor Checkout") {
+            frm.set_df_property("custom_rfid_no", 'reqd', 1);
+            frm.refresh_field("custom_rfid_no")
+            // frm.save();
+        }
+    }
+    
 //   validate: function (frm) {
 //         const scheduledTime = frm.doc.scheduled_time;
 //         const customScheduledToTime = frm.doc.custom_scheduled_to_time;

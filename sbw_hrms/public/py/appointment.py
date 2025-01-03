@@ -39,14 +39,14 @@ class customAppointment(Appointment):
     def check_employee_availability(self):
         if self.custom_appointmentwith:
             # Fetch the linked employee record
-            employee = frappe.get_doc("Employee", self.custom_appointmentwith)
+            employee = frappe.get_doc("Employee Appointment", self.custom_appointmentwith)
 
-            if not (employee.custom_from_time and employee.custom_to_time):
+            if not (employee.from_time and employee.to_time):
                 frappe.throw(_("The employee's availability times are not set."))
 
             # Convert employee availability to time objects
-            employee_from_time = get_time(employee.custom_from_time)
-            employee_to_time = get_time(employee.custom_to_time)
+            employee_from_time = get_time(employee.from_time)
+            employee_to_time = get_time(employee.to_time)
 
             # Convert appointment times to time objects
             appointment_from_time = get_time(self.scheduled_time)

@@ -70,5 +70,32 @@
   "name": "Scheduled",
   "style": "",
   "workflow_state_name": "Scheduled"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-01-03 15:20:33.675457",
+  "name": "Visitor Checkout",
+  "style": "",
+  "workflow_state_name": "Visitor Checkout"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-01-03 15:22:28.695141",
+  "name": "Visitor Checkin",
+  "style": "",
+  "workflow_state_name": "Visitor Checkin"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-01-03 16:42:28.557496",
+  "name": "Closed",
+  "style": "",
+  "workflow_state_name": "Closed"
  }
 ]

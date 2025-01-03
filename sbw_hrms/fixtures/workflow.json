@@ -284,7 +284,7 @@
   "doctype": "Workflow",
   "document_type": "Appointment",
   "is_active": 1,
-  "modified": "2025-01-02 16:26:07.796678",
+  "modified": "2025-01-03 17:46:05.106894",
   "name": "Appointment Approval",
   "override_status": 0,
   "send_email_alert": 0,
@@ -378,6 +378,51 @@
     "update_field": null,
     "update_value": null,
     "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Desk User",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Appointment Approval",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Visitor Checkin",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Desk User",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Appointment Approval",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Visitor Checkout",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Desk User",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Appointment Approval",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Closed",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
    }
   ],
   "transitions": [
@@ -451,6 +496,30 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "state": "Approval Pending",
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Visitor Checkin",
+    "allow_self_approval": 1,
+    "allowed": "Desk User",
+    "condition": null,
+    "next_state": "Visitor Checkin",
+    "parent": "Appointment Approval",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Approved",
+    "workflow_builder_id": null
+   },
+   {
+    "action": "Visitor Checkout",
+    "allow_self_approval": 1,
+    "allowed": "Desk User",
+    "condition": null,
+    "next_state": "Closed",
+    "parent": "Appointment Approval",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Visitor Checkin",
     "workflow_builder_id": null
    }
   ],

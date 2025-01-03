@@ -1,0 +1,46 @@
+# import frappe
+# from frappe.model.document import Document
+# from erpnext.setup.doctype.employee.employee import Employee
+
+
+# class CustomEmployeesCheck(Document):
+#     def validate(self):
+#         frappe.throw("CustomEmployees")
+#         self.update_employee_appointment()
+#         super().validate()
+
+#     def update_employee_appointment(self):
+#         print("Updating employee appointment...\n\n\n\n\n\n\n\n")
+#         if self.custom_from_time and self.custom_to_time:
+#             print(f"custom_from_time: {self.custom_from_time}, custom_to_time: {self.custom_to_time}")
+
+#             existing_record = frappe.db.exists(
+#                 "Employee Appointment", {"user_name": self.employee_name}
+#             )
+
+#             print("existing_record \n\n\n\n\n\n",existing_record)
+
+#             if existing_record:
+#                 # If a record exists, update it
+#                 appointment_doc = frappe.get_doc("Employee Appointment", existing_record)
+#                 appointment_doc.from_time = self.custom_from_time
+#                 appointment_doc.to_time = self.custom_to_time
+#                 appointment_doc.user_id = self.user_id
+#                 appointment_doc.save()
+#                 frappe.db.commit(ignore_permission=True)
+#             else:
+#                 # If no record exists, create a new one
+#                 new_appointment = frappe.new_doc("Employee Appointment")
+#                 new_appointment.user_name = self.employee_name
+#                 new_appointment.user_id = self.user_id  # Assuming user_id is set in Employee
+#                 new_appointment.from_time = self.custom_from_time
+#                 new_appointment.to_time = self.custom_to_time
+#                 new_appointment.insert()
+#                 frappe.db.commit(ignore_permission=True)
+
+
+# class newCustomEmployee(Document):
+#     def validate(self):
+#         frappe.throw("CustomEmployees")
+#         # self.update_employee_appointment()
+#         # super().validate()

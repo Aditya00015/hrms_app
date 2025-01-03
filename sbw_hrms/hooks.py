@@ -137,6 +137,7 @@ doctype_calendar_js = {"Appointment": "public/js/appointment_calendar.js"}
 override_doctype_class = {
     "Employee Checkin": "sbw_hrms.public.py.employeeCheckin.CustomEmployeeCheckin",
     "Appointment": "sbw_hrms.public.py.appointment.customAppointment",
+    # "Employee": "sbw_hrms.public.py.customEmployee.newCustomEmployee",
 }
 
 # Document Events

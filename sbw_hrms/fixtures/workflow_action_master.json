@@ -33,5 +33,19 @@
   "modified": "2024-12-26 18:42:18.349842",
   "name": "Cancel",
   "workflow_action_name": "Cancel"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-01-03 15:17:10.726670",
+  "name": "Visitor Checkin",
+  "workflow_action_name": "Visitor Checkin"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-01-03 15:17:25.951744",
+  "name": "Visitor Checkout",
+  "workflow_action_name": "Visitor Checkout"
  }
 ]
