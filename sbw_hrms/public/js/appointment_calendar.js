@@ -3,12 +3,11 @@
 
 frappe.views.calendar["Appointment"] = {
     field_map: {
-        // Maps the start and end fields for the calendar
-        start: "scheduled_time", // Field to determine the start time
-        end: "custom_scheduled_to_time", // Field to determine the end time
-        // id: "name", // Unique identifier for the event (primary key)
-        title: "customer_name", // Title to display on the calendar event
-        // allDay: "all_day" // Optional: Boolean field to indicate full-day events
+        start: "scheduled_time", 
+        end: "custom_scheduled_to_time",
+        id: "name", // Unique identifier for the event (primary key)
+        // title: "customer_name", 
+        title: "custom_visitor_employee",
     },
     gantt: true, // Set to `false` if you want to display as a regular calendar, not a Gantt chart
 
