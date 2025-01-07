@@ -53,6 +53,8 @@ frappe.ui.form.on('Appointment', {
             frm.set_df_property("status", 'hidden', 1);
 
         }
+        toggle_attendees_table(frm);
+
 
 
         // frm.add_custom_button(__('Create New Contact'), function () {
@@ -228,10 +230,10 @@ frappe.ui.form.on('Attendees List', {
             frappe.db.get_doc('Contact', row.search_by_contact)
                 .then(contact => {
                     if (contact) {
-                        frappe.model.set_value(cdt, cdn, 'frist_name', contact.first_name);
-                        frappe.model.set_value(cdt, cdn, 'last_name', contact.email_id);
+                        frappe.model.set_value(cdt, cdn, 'first_name', contact.first_name);
+                        frappe.model.set_value(cdt, cdn, 'last_name', contact.last_name);
                         frappe.model.set_value(cdt, cdn, 'phone_number', contact.mobile_no);
-                        frappe.model.set_value(cdt, cdn, 'email', contact.email);
+                        frappe.model.set_value(cdt, cdn, 'email', contact.email_id);
 
                         frappe.model.set_value(cdt, cdn, 'gender', contact.gender);
 
