@@ -1,0 +1,61 @@
+[
+ {
+  "charts": [],
+  "content": "[{\"id\":\"HNmMkbxH65\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Visitor Appointment</span>\",\"col\":12}},{\"id\":\"PfeDOvxP5h\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Appointment\",\"col\":3}},{\"id\":\"8EZWjtyRoR\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Report</span>\",\"col\":12}},{\"id\":\"pqCYHdx6lO\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Appointment Details Report\",\"col\":3}}]",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "share",
+  "indicator_color": "green",
+  "is_hidden": 0,
+  "label": "Visitor Appointment",
+  "links": [],
+  "modified": "2025-01-09 11:18:53.146683",
+  "module": null,
+  "name": "Visitor Appointment",
+  "number_cards": [],
+  "parent_page": "",
+  "public": 1,
+  "quick_lists": [],
+  "restrict_to_domain": null,
+  "roles": [],
+  "sequence_id": 43.0,
+  "shortcuts": [
+   {
+    "color": "Grey",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Appointment",
+    "link_to": "Appointment",
+    "parent": "Visitor Appointment",
+    "parentfield": "shortcuts",
+    "parenttype": "Workspace",
+    "restrict_to_domain": null,
+    "stats_filter": "[]",
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "Grey",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Appointment Details Report",
+    "link_to": "Appointment Details Report",
+    "parent": "Visitor Appointment",
+    "parentfield": "shortcuts",
+    "parenttype": "Workspace",
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "Report",
+    "url": null
+   }
+  ],
+  "title": "Visitor Appointment"
+ }
+]
