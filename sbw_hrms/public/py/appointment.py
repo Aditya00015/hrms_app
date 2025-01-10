@@ -75,27 +75,42 @@ class customAppointment(Appointment):
                     _("The RFID Card is already assigned to an Visitor").format(self.custom_rfid_no)
                 )
 
-    def check_schedule_date(self):
-        if self.scheduled_time and self.custom_scheduled_to_time:
-            # Convert both fields to dates for comparison
-            scheduled_date = getdate(self.scheduled_time)
-            custom_scheduled_date = getdate(self.custom_scheduled_to_time)
+    # @frappe.whitelist()
+    # def custom_scheduled_to_time(self):
+    #     if self.scheduled_time and self.custom_scheduled_to_time:
+    #         # Convert both datetime fields to dates for comparison
+    #         scheduled_date = getdate(self.scheduled_time)
+    #         custom_scheduled_date = getdate(self.custom_scheduled_to_time)
 
-            if scheduled_date != custom_scheduled_date:
-                frappe.throw(_("Scheduled From and To Time must be on the same date."))
+    #         # Validate that both dates are the same
+    #         if scheduled_date != custom_scheduled_date:
+    #             frappe.throw(_("Scheduled From and To Time must be on the same date."))
+
+        # return {"message": "Dates validated successfully."}
+
 
         # Get today's date
-        today_date = getdate(nowdate())
+        # today_date = getdate(nowdate())
 
-        if self.scheduled_time:
-            scheduled_date = getdate(self.scheduled_time)
+        # if self.scheduled_time:
+        #     scheduled_date = getdate(self.scheduled_time)
 
-            if scheduled_date != today_date:
-                # Set status to "Scheduled" if not today's date
-                self.status = "Scheduled"
-            else:
-                # Set status to "Open" for today's appointments
-                self.status = "Open"
+        #     if scheduled_date != today_date:
+        #         # Set status to "Scheduled" if not today's date
+        #         self.status = "Scheduled"
+        #     else:
+        #         # Set status to "Open" for today's appointments
+        #         self.status = "Open"
+
+    @frappe.whitelist()
+    def validate_employee_and_slots(self):
+
+        # Call validation methods
+        self.check_employee_availability()
+        self.check_slot_availability()
+        # return {"message": "Validation passed successfully."}
+
+
 
     def check_employee_availability(self):
         if self.custom_appointmentwith:
@@ -138,6 +153,9 @@ class customAppointment(Appointment):
                 frappe.throw(
                     _("This slot is already booked. Please select a different time slot.")
                 )
+
+
+
 
 
 
