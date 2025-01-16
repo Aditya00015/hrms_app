@@ -21,28 +21,10 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2024-12-25 14:51:56.437192",
-  "name": "Cancelled",
-  "style": "",
-  "workflow_state_name": "Cancelled"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2024-12-25 14:51:10.267622",
   "name": "Draft",
   "style": "",
   "workflow_state_name": "Draft"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2024-12-25 14:51:29.405173",
-  "name": "Approval Pending",
-  "style": "",
-  "workflow_state_name": "Approval Pending"
  },
  {
   "docstatus": 0,
@@ -66,10 +48,10 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2025-01-03 15:22:28.695141",
-  "name": "Visitor Checkin",
+  "modified": "2024-12-25 14:51:56.437192",
+  "name": "Cancelled",
   "style": "",
-  "workflow_state_name": "Visitor Checkin"
+  "workflow_state_name": "Cancelled"
  },
  {
   "docstatus": 0,
@@ -83,11 +65,11 @@
  {
   "docstatus": 0,
   "doctype": "Workflow State",
-  "icon": "ok-sign",
-  "modified": "2024-07-31 13:04:17.700646",
-  "name": "Approved",
-  "style": "Success",
-  "workflow_state_name": "Approved"
+  "icon": "",
+  "modified": "2024-12-25 14:51:29.405173",
+  "name": "Approval Pending",
+  "style": "",
+  "workflow_state_name": "Approval Pending"
  },
  {
   "docstatus": 0,
@@ -97,5 +79,23 @@
   "name": "Scheduled",
   "style": "",
   "workflow_state_name": "Scheduled"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-01-03 15:22:28.695141",
+  "name": "Visitor Checkin",
+  "style": "",
+  "workflow_state_name": "Visitor Checkin"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "ok-sign",
+  "modified": "2024-07-31 13:04:17.700646",
+  "name": "Approved",
+  "style": "Success",
+  "workflow_state_name": "Approved"
  }
 ]
