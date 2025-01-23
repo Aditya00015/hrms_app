@@ -188,14 +188,15 @@ function createSalesPerson(frm, parent_sales_person, is_parent_sales_person) {
         callback: function (r) {
             if (r.message) {
                 frappe.show_alert(__('Sales Person record reated successfully.'));
-                createUserPermission(frm);
+                var sales_person_name = r.message.name
+                createUserPermission(frm , sales_person_name);
             }
         }
     });
 }
 
 
-function createUserPermission(frm) {
+function createUserPermission(frm , sales_person_name) {
 
     frappe.call({
         method: 'frappe.client.get_value',
@@ -214,7 +215,7 @@ function createUserPermission(frm) {
                             doctype: 'User Permission',
                             user: frm.doc.user_id,
                             allow: 'Sales Person',
-                            for_value: frm.doc.first_name
+                            for_value: sales_person_name
                         }
                     },
                     callback: function (r) {
