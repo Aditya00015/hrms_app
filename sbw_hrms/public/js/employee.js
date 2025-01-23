@@ -179,7 +179,7 @@ function createSalesPerson(frm, parent_sales_person, is_parent_sales_person) {
         args: {
             doc: {
                 doctype: 'Sales Person',
-                sales_person_name: frm.doc.first_name,
+                sales_person_name: frm.doc.employee_name,
                 parent_sales_person: parent_sales_person || '',
                 employee: frm.doc.name,
                 is_group: is_parent_sales_person ? 1 : 0
