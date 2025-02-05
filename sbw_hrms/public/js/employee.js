@@ -187,7 +187,7 @@ function createSalesPerson(frm, parent_sales_person, is_parent_sales_person) {
         },
         callback: function (r) {
             if (r.message) {
-                frappe.show_alert(__('Sales Person record reated successfully.'));
+                frappe.show_alert(__('Sales Person record Created successfully.'));
                 var sales_person_name = r.message.name
                 createUserPermission(frm , sales_person_name);
             }
