@@ -72,9 +72,8 @@
    "options": "Company"
   },
   {
-   "default": "0",
    "fieldname": "mobile_number",
-   "fieldtype": "Int",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Mobile Number"
   },
@@ -95,7 +94,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-02-25 18:33:54.285118",
+ "modified": "2025-02-25 18:54:54.440416",
  "modified_by": "Administrator",
  "module": "sbw hrms",
  "name": "Candidate Outreach Tracker",

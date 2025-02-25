@@ -10,8 +10,11 @@ from frappe.model.mapper import get_mapped_doc
 class CandidateOutreachTracker(Document):
     def validate(self):
         if self.mobile_number:
-            if len(str(self.mobile_number)) != 10:
-                frappe.throw("Invalid Mobile Number. Please enter a 10 digit number.")
+            mobile_number_str = str(self.mobile_number) 
+           
+            if len(mobile_number_str) != 10:
+                frappe.throw("Invalid Mobile Number. Please enter a 10-digit number.")
+
 
 
     @frappe.whitelist()
