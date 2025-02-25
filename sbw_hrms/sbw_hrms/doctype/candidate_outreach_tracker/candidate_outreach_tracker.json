@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:COT-{MM}-{YYYY}-{#####}",
+ "creation": "2025-02-20 16:49:10.749988",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "job_title",
+  "reached_out_by",
+  "reached_out_to",
+  "designation",
+  "company",
+  "mobile_number",
+  "column_break_lykn",
+  "remarks",
+  "cv_status",
+  "resume",
+  "call_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "resume",
+   "fieldtype": "Attach",
+   "label": "Resume",
+   "mandatory_depends_on": "eval:doc.cv_status === \"Received\""
+  },
+  {
+   "fetch_from": "job_title.designation",
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Designation",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "cv_status",
+   "fieldtype": "Select",
+   "label": "CV Status",
+   "options": "\nReceived\nNot Received"
+  },
+  {
+   "fieldname": "call_status",
+   "fieldtype": "Select",
+   "label": "Call Status",
+   "options": "\nAnswered\nUnanswered\nCallback"
+  },
+  {
+   "fieldname": "column_break_lykn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "job_title",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Job Title",
+   "options": "Job Opening",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "mobile_number",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Mobile Number"
+  },
+  {
+   "default": "__user",
+   "fieldname": "reached_out_by",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Reached Out By",
+   "options": "User"
+  },
+  {
+   "fieldname": "reached_out_to",
+   "fieldtype": "Data",
+   "label": "Reached Out To"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-02-25 16:34:53.904685",
+ "modified_by": "Administrator",
+ "module": "sbw hrms",
+ "name": "Candidate Outreach Tracker",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
