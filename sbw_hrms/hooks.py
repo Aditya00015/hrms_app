@@ -262,9 +262,5 @@ fixtures = [
     },
     {
         "dt": "Workflow State",
-    },
-    {
-        "dt": "Workspace",
-        "filters": [["title", "in", ["Visitor Appointment"]]]
-    },
+    }
 ]
