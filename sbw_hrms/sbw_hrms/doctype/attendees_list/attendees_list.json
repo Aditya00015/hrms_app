@@ -17,9 +17,8 @@
  "fields": [
   {
    "columns": 2,
-   "default": "+91-",
    "fieldname": "phone_number",
-   "fieldtype": "Phone",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Phone Number",
    "reqd": 1
@@ -71,7 +70,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-01-07 14:29:16.920221",
+ "modified": "2025-03-18 16:35:03.636429",
  "modified_by": "Administrator",
  "module": "sbw hrms",
  "name": "Attendees List",
