@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "format:TR-{MM}-{YY}-{#####}",
  "creation": "2025-04-02 10:52:17.677086",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -32,10 +33,11 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-04-02 11:06:27.987436",
+ "modified": "2025-04-02 11:45:18.192418",
  "modified_by": "Administrator",
  "module": "sbw hrms",
  "name": "Team Request",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
