@@ -1,9 +1,43 @@
-# import frappe
-# from frappe.model.document import Document
-# from erpnext.setup.doctype.employee.employee import Employee
+import frappe
+from frappe.model.document import Document
+from erpnext.setup.doctype.employee.employee import Employee
+from frappe.model.mapper import get_mapped_doc
 
 
-# class CustomEmployeesCheck(Document):
+class CustomEmployees(Employee):
+    pass
+
+
+
+@frappe.whitelist()
+def salary_structure_assignment(source_name):
+    employee = frappe.get_doc("Employee", source_name)
+
+    if not employee.custom_salary_structure or not employee.ctc:
+        frappe.throw("Please ensure 'Custom Salary Structure' and 'CTC' are filled in Employee record.")
+
+    # Fetch the percentage of basic from the Salary Structure
+    percentage = frappe.db.get_value("Salary Structure", employee.custom_salary_structure, "custom_percentage_of_basic") or 0
+
+    # Calculate base
+    base = (employee.ctc * (percentage / 100)) / 12
+
+    assignment = frappe.new_doc("Salary Structure Assignment")
+    assignment.employee = employee.name
+    assignment.salary_structure = employee.custom_salary_structure
+    assignment.custom_cost_to_company = employee.ctc
+    assignment.from_date = frappe.utils.nowdate()
+    assignment.base = round(base, 2)
+
+    assignment.insert()
+    assignment.submit()
+
+    return {
+        "message": f"Salary Structure Assignment to {assignment.employee} successfully."
+    }
+
+
+        
 #     def validate(self):
 #         frappe.throw("CustomEmployees")
 #         self.update_employee_appointment()

@@ -47,6 +47,7 @@ doctype_js = {
     "Employee": "public/js/employee.js",
     "Branch": "public/js/branch.js",
     "Appointment": "public/js/appointment.js",
+    "Salary Structure Assignment": "public/js/salary_structure_assignment.js",
 }
 
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
@@ -137,7 +138,7 @@ doctype_calendar_js = {"Appointment": "public/js/appointment_calendar.js"}
 override_doctype_class = {
     "Employee Checkin": "sbw_hrms.public.py.employeeCheckin.CustomEmployeeCheckin",
     "Appointment": "sbw_hrms.public.py.appointment.customAppointment",
-    # "Employee": "sbw_hrms.public.py.customEmployee.newCustomEmployee",
+    "Employee": "sbw_hrms.public.py.customEmployee.CustomEmployees",
 }
 
 # Document Events
