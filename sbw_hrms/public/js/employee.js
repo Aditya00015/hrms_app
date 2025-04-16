@@ -1,4 +1,4 @@
-frappe.ui.form.on('Employee', {    
+frappe.ui.form.on('Employee', {
     after_save: function (frm) {
 
         checkIfEmployeeLinkedWithSalesPerson(frm, function (isLinked) {
@@ -17,6 +17,23 @@ frappe.ui.form.on('Employee', {
         }
 
     },
+    refresh: function (frm) {
+        frm.add_custom_button(__('Assign Salary Structure'), function () {
+            frappe.call({
+                method: 'sbw_hrms.public.py.customEmployee.salary_structure_assignment',
+                args: {
+                    source_name: frm.doc.name
+                },
+                callback: function (r) {
+                    if (r.message) {
+                        frappe.msgprint(r.message);
+                        frm.reload_doc();
+                    }
+                }
+            });
+        }, __('Utilities'));
+    },
+    
 
 
 
@@ -161,14 +178,14 @@ function createSalesPerson(frm, parent_sales_person, is_parent_sales_person) {
             if (r.message) {
                 frappe.show_alert(__('Sales Person record Created successfully.'));
                 var sales_person_name = r.message.name
-                createUserPermission(frm , sales_person_name);
+                createUserPermission(frm, sales_person_name);
             }
         }
     });
 }
 
 
-function createUserPermission(frm , sales_person_name) {
+function createUserPermission(frm, sales_person_name) {
 
     frappe.call({
         method: 'frappe.client.get_value',
