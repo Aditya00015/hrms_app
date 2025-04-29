@@ -48,6 +48,7 @@ doctype_js = {
     "Branch": "public/js/branch.js",
     "Appointment": "public/js/appointment.js",
     "Salary Structure Assignment": "public/js/salary_structure_assignment.js",
+    "Job Offer": "public/js/job_offer.js",
 }
 
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
@@ -139,6 +140,7 @@ override_doctype_class = {
     "Employee Checkin": "sbw_hrms.public.py.employeeCheckin.CustomEmployeeCheckin",
     "Appointment": "sbw_hrms.public.py.appointment.customAppointment",
     "Employee": "sbw_hrms.public.py.customEmployee.CustomEmployees",
+    "Job Offer": "sbw_hrms.public.py.job_offer.CustomJobOffer",
 }
 
 # Document Events
@@ -146,7 +148,7 @@ override_doctype_class = {
 # Hook on document methods and events
 
 doc_events = {
-	#  "Employee": {
+    #  "Employee": {
     #     "validate": "sbw_hrms.public.py.customEmployee.disable_user_salesperson"
     # },
 }
@@ -188,7 +190,7 @@ doc_events = {
 # generated from the base implementation of the doctype dashboard,
 # along with any modifications made in other Frappe apps
 override_doctype_dashboards = {
-	"Job Opening": "sbw_hrms.public.py.job_opening_dashboard.get_data"
+    "Job Opening": "sbw_hrms.public.py.job_opening_dashboard.get_data"
 }
 
 # exempt linked doctypes from being automatically cancelled
@@ -261,5 +263,6 @@ fixtures = [
     },
     {
         "dt": "Workflow State",
-    }
+    },
+    {"dt": "Terms and Conditions", "filters": [["title", "=", "ANNEXURE - B"]]},
 ]
