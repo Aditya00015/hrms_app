@@ -32,7 +32,7 @@ class CustomJobOffer(JobOffer):
                 target_amount += row.target_amount_per_month
             self.custom_target_amount = target_amount
         else:
-            self.custom_target_amount = 0
+            frappe.throw("Target breakdown not found for the selected CTC and designation.")
 
     def update_salary_structure(self):
         salary_structure = frappe.get_doc(
