@@ -1,0 +1,32 @@
+{
+ "attach_print": 0,
+ "channel": "System Notification",
+ "condition": "doc.status != \"Active\"",
+ "creation": "2025-04-17 10:53:33.548624",
+ "custom_mobile_module": "Logout",
+ "custom_send_mobile_noti": 1,
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Employee",
+ "enabled": 1,
+ "event": "Value Change",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<p>Add your message here</p>\n",
+ "message_type": "Markdown",
+ "modified": "2025-04-17 16:47:32.642453",
+ "modified_by": "naveen@myfastags.com",
+ "module": "sbw hrms",
+ "name": "Employee In Active",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "user_id"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "Your employment status has been updated to {{ doc.status }} in the system. For more details or assistance, please contact the HR departmen",
+ "value_changed": "status"
+}
