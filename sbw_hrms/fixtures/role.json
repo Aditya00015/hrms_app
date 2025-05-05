@@ -1,0 +1,30 @@
+[
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "mobile_user": 0,
+  "modified": "2025-05-05 18:23:16.458564",
+  "name": "Appointment User",
+  "restrict_to_domain": null,
+  "role_name": "Appointment User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "mobile_user": 0,
+  "modified": "2025-05-05 18:24:15.849482",
+  "name": "Appointment Approval",
+  "restrict_to_domain": null,
+  "role_name": "Appointment Approval",
+  "two_factor_auth": 0
+ }
+]

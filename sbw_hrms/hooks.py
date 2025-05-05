@@ -265,4 +265,12 @@ fixtures = [
         "dt": "Workflow State",
     },
     {"dt": "Terms and Conditions", "filters": [["title", "=", "ANNEXURE - B"]]},
+     {
+    "dt": "Custom DocPerm",
+    "filters": [["role", "in", ["Appointment User", "Appointment Approval"]]]
+},
+ {
+        "dt": "Role",
+        "filters": [["role_name", "in", ["Appointment User","Appointment Approval"]]]
+    },
 ]
