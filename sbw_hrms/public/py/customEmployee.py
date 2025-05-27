@@ -44,6 +44,9 @@ def salary_structure_assignment(source_name):
     }
 
 
+
+
+
 # def disable_user_salesperson(doc ,method):
 #     if doc.status == "Active" or not doc.user_id:
 #         return

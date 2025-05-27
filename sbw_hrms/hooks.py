@@ -141,6 +141,8 @@ override_doctype_class = {
     "Appointment": "sbw_hrms.public.py.appointment.customAppointment",
     "Employee": "sbw_hrms.public.py.customEmployee.CustomEmployees",
     "Job Offer": "sbw_hrms.public.py.job_offer.CustomJobOffer",
+    "Shift Type": "sbw_hrms.public.py.shift_type.CustomShiftType",
+    "Attendance Request": "sbw_hrms.public.py.attendance_request.CustomAttendanceRequest",
 }
 
 # Document Events
@@ -155,6 +157,13 @@ doc_events = {
 
 # Scheduled Tasks
 # ---------------
+
+scheduler_events = {
+    "daily": [
+        "sbw_hrms.public.py.shift_type.update_payroll_dates",
+        "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin"
+    ]
+}
 
 # scheduler_events = {
 # 	"all": [
