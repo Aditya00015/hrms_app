@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-06-26 10:54:40.986433",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "subject",
+  "acknowledgement",
+  "acknowledgement_status",
+  "acknowledgement_reason",
+  "for_user",
+  "message",
+  "read"
+ ],
+ "fields": [
+  {
+   "fieldname": "acknowledgement_status",
+   "fieldtype": "Select",
+   "label": "Acknowledgement Status",
+   "options": "\nAcknowledge\nNot Acknowledge"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Text",
+   "label": "Subject"
+  },
+  {
+   "fieldname": "for_user",
+   "fieldtype": "Link",
+   "label": "For User",
+   "options": "User"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Text Editor",
+   "label": "Message"
+  },
+  {
+   "default": "0",
+   "fieldname": "read",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "ignore_user_permissions": 1,
+   "label": "Read"
+  },
+  {
+   "fieldname": "acknowledgement",
+   "fieldtype": "Link",
+   "label": "Acknowledgement",
+   "options": "Acknowledgement"
+  },
+  {
+   "fieldname": "acknowledgement_reason",
+   "fieldtype": "Small Text",
+   "label": "Acknowledgement Reason"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-06-26 18:18:11.008883",
+ "modified_by": "Administrator",
+ "module": "sbw hrms",
+ "name": "Acknowledgement Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
