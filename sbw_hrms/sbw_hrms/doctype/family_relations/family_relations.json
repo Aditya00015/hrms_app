@@ -1,0 +1,62 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-06-26 14:55:37.458879",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "name1",
+  "relation_with_you",
+  "profession",
+  "age",
+  "dependent_on_you"
+ ],
+ "fields": [
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name"
+  },
+  {
+   "fieldname": "relation_with_you",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Relation with you "
+  },
+  {
+   "fieldname": "profession",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Profession"
+  },
+  {
+   "fieldname": "age",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Age"
+  },
+  {
+   "fieldname": "dependent_on_you",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Dependent on you",
+   "options": "\nYes\nNo"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-06-26 14:58:35.026995",
+ "modified_by": "Administrator",
+ "module": "sbw hrms",
+ "name": "Family Relations",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

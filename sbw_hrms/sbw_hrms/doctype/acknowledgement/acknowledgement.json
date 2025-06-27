@@ -7,13 +7,27 @@
  "engine": "InnoDB",
  "field_order": [
   "acknowledgement_title",
+  "for_doctype",
+  "column_break_znfw",
+  "holiday_list",
+  "assign_before_days",
+  "section_break_rprj",
   "acknowledgement_text",
   "section_break_dewf",
   "acknowledgement_status",
   "button_text",
   "column_break_oyvc",
   "activation_date",
-  "deactivation_date"
+  "deactivation_date",
+  "section_break_srya",
+  "acknowledgement_buttons",
+  "repeat_acknowledgement_tab",
+  "repeat_type",
+  "day",
+  "custom_recurrence",
+  "repeat_every",
+  "column_break_ufah",
+  "date"
  ],
  "fields": [
   {
@@ -23,7 +37,7 @@
   },
   {
    "fieldname": "acknowledgement_text",
-   "fieldtype": "Text",
+   "fieldtype": "Text Editor",
    "label": "Acknowledgement Text"
   },
   {
@@ -39,6 +53,7 @@
   {
    "fieldname": "button_text",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Button Text"
   },
   {
@@ -55,11 +70,89 @@
    "fieldname": "deactivation_date",
    "fieldtype": "Date",
    "label": "DeActivation Date"
+  },
+  {
+   "fieldname": "section_break_srya",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "acknowledgement_buttons",
+   "fieldtype": "Table",
+   "label": "Acknowledgement Buttons",
+   "options": "Acknowledgement Button"
+  },
+  {
+   "fieldname": "repeat_acknowledgement_tab",
+   "fieldtype": "Tab Break",
+   "label": "Repeat Acknowledgement"
+  },
+  {
+   "fieldname": "repeat_type",
+   "fieldtype": "Select",
+   "label": "Repeat Type",
+   "options": "\nDoes not repeat\nDaily\nWeekly\nMonthly\nCustom"
+  },
+  {
+   "depends_on": "eval:doc.repeat_type == \"Weekly\" || doc.custom_recurrence == \"Week\"",
+   "fieldname": "day",
+   "fieldtype": "Select",
+   "label": "Day",
+   "mandatory_depends_on": "eval:doc.repeat_type == \"Weekly\" || doc.custom_recurrence == \"Week\"",
+   "options": "\nMonday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
+  },
+  {
+   "depends_on": "eval:doc.repeat_type == \"Custom\"",
+   "fieldname": "custom_recurrence",
+   "fieldtype": "Select",
+   "label": "Custom Recurrence",
+   "options": "\nDay\nWeek\nMonth"
+  },
+  {
+   "depends_on": "eval:doc.repeat_type == \"Custom\"",
+   "fieldname": "repeat_every",
+   "fieldtype": "Int",
+   "label": "Repeat every"
+  },
+  {
+   "fieldname": "column_break_ufah",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Acknowledgement Date"
+  },
+  {
+   "fieldname": "section_break_rprj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "column_break_znfw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Number of days before the holiday to assign the acknowledgement.",
+   "fieldname": "assign_before_days",
+   "fieldtype": "Int",
+   "label": "Assign Before (Days)"
+  },
+  {
+   "fieldname": "for_doctype",
+   "fieldtype": "Link",
+   "label": "For Doctype",
+   "options": "DocType"
   }
  ],
+ "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-11-22 16:25:09.989613",
+ "modified": "2025-06-26 17:56:49.882538",
  "modified_by": "Administrator",
  "module": "sbw hrms",
  "name": "Acknowledgement",
@@ -79,6 +172,7 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

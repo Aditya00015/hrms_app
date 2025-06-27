@@ -161,27 +161,32 @@ doc_events = {
 scheduler_events = {
     "daily": [
         "sbw_hrms.public.py.shift_type.update_payroll_dates",
-        "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin"
+        "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin",
     ]
 }
 
-# scheduler_events = {
-# 	"all": [
-# 		"sbw_hrms.tasks.all"
-# 	],
-# 	"daily": [
-# 		"sbw_hrms.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"sbw_hrms.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"sbw_hrms.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"sbw_hrms.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+    "update_repeat_acknowledgement": {
+        "0 7 * * *": [
+            "sbw_hrms.sbw_hrms.doctype.acknowledgement.acknowledgement.update_repeat_acknowledgement"
+        ]
+    },
+    # "all": [
+    # 	"sbw_hrms.tasks.all"
+    # ],
+    # 	"daily": [
+    # 		"sbw_hrms.tasks.daily"
+    # 	],
+    # 	"hourly": [
+    # 		"sbw_hrms.tasks.hourly"
+    # 	],
+    # 	"weekly": [
+    # 		"sbw_hrms.tasks.weekly"
+    # 	],
+    # 	"monthly": [
+    # 		"sbw_hrms.tasks.monthly"
+    # 	],
+}
 
 # Testing
 # -------
@@ -274,12 +279,13 @@ fixtures = [
         "dt": "Workflow State",
     },
     {"dt": "Terms and Conditions", "filters": [["title", "=", "ANNEXURE - B"]]},
-     {
-    "dt": "Custom DocPerm",
-    "filters": [["role", "in", ["Appointment User", "Appointment Approval"]]]
-},
- {
-        "dt": "Role",
-        "filters": [["role_name", "in", ["Appointment User","Appointment Approval"]]]
+    {
+        "dt": "Custom DocPerm",
+        "filters": [["role", "in", ["Appointment User", "Appointment Approval"]]],
     },
+    {
+        "dt": "Role",
+        "filters": [["role_name", "in", ["Appointment User", "Appointment Approval"]]],
+    },
+    {"dt": "Web Form", "filters": [["title", "in", ["Candidate`s Information"]]]},
 ]

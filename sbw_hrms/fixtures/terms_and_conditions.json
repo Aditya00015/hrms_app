@@ -1,6 +1,7 @@
 [
  {
   "buying": 0,
+  "custom_applicable_doctype": null,
   "disabled": 0,
   "docstatus": 0,
   "doctype": "Terms and Conditions",
