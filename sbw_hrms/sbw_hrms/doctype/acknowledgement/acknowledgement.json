@@ -98,7 +98,7 @@
    "fieldtype": "Select",
    "label": "Day",
    "mandatory_depends_on": "eval:doc.repeat_type == \"Weekly\" || doc.custom_recurrence == \"Week\"",
-   "options": "\nMonday\nTuesday\nWednesday\nThursday\nFriday\nSaturday"
+   "options": "\nMonday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
   },
   {
    "depends_on": "eval:doc.repeat_type == \"Custom\"",
@@ -152,7 +152,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-27 16:45:15.446450",
+ "modified": "2025-06-30 14:40:19.357157",
  "modified_by": "Administrator",
  "module": "sbw hrms",
  "name": "Acknowledgement",
