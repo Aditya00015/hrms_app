@@ -32,7 +32,7 @@
   "meta_description": null,
   "meta_image": null,
   "meta_title": null,
-  "modified": "2025-06-30 15:06:10.912802",
+  "modified": "2025-06-30 17:58:27.355653",
   "module": "HR",
   "name": "job-application",
   "payment_button_help": null,
@@ -112,7 +112,7 @@
     "precision": "",
     "read_only": 0,
     "read_only_depends_on": null,
-    "reqd": 0,
+    "reqd": 1,
     "show_in_filter": 0
    },
    {
@@ -156,7 +156,7 @@
     "precision": "",
     "read_only": 0,
     "read_only_depends_on": null,
-    "reqd": 0,
+    "reqd": 1,
     "show_in_filter": 0
    },
    {
@@ -244,7 +244,7 @@
     "precision": "",
     "read_only": 0,
     "read_only_depends_on": null,
-    "reqd": 0,
+    "reqd": 1,
     "show_in_filter": 0
    },
    {
@@ -288,7 +288,7 @@
     "precision": "",
     "read_only": 0,
     "read_only_depends_on": null,
-    "reqd": 0,
+    "reqd": 1,
     "show_in_filter": 0
    },
    {
@@ -332,7 +332,7 @@
     "precision": "",
     "read_only": 0,
     "read_only_depends_on": null,
-    "reqd": 0,
+    "reqd": 1,
     "show_in_filter": 0
    },
    {
@@ -376,7 +376,7 @@
     "precision": "",
     "read_only": 0,
     "read_only_depends_on": null,
-    "reqd": 0,
+    "reqd": 1,
     "show_in_filter": 0
    },
    {
@@ -410,7 +410,7 @@
     "fieldtype": "Float",
     "hidden": 0,
     "label": "Total Years Of Experience",
-    "mandatory_depends_on": null,
+    "mandatory_depends_on": "",
     "max_length": 0,
     "max_value": 0,
     "options": null,
@@ -498,7 +498,7 @@
     "fieldtype": "Currency",
     "hidden": 0,
     "label": "Current CTC",
-    "mandatory_depends_on": null,
+    "mandatory_depends_on": "custom_total_years_of_experience",
     "max_length": 0,
     "max_value": 0,
     "options": "currency",
@@ -552,7 +552,7 @@
     "precision": "",
     "read_only": 0,
     "read_only_depends_on": null,
-    "reqd": 0,
+    "reqd": 1,
     "show_in_filter": 0
    },
    {
