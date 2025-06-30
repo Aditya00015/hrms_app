@@ -281,11 +281,18 @@ fixtures = [
     {"dt": "Terms and Conditions", "filters": [["title", "=", "ANNEXURE - B"]]},
     {
         "dt": "Custom DocPerm",
-        "filters": [["role", "in", ["Appointment User", "Appointment Approval"]]],
+        "filters": [
+            [
+                "role",
+                "in",
+                ["Appointment User", "Appointment Approval", "Front Desk Executive"],
+            ]
+        ],
     },
     {
         "dt": "Role",
         "filters": [["role_name", "in", ["Appointment User", "Appointment Approval"]]],
     },
     {"dt": "Web Form", "filters": [["title", "in", ["Candidate`s Information"]]]},
+    {"dt": "Workspace", "filters": [["title", "=", "Recruitment"]]},
 ]
