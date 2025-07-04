@@ -38,8 +38,11 @@ def execute(filters=None):
             result.append({
                 "name": emp.name,
                 "employee_name": emp.employee_name,
-                "checked_in": "Yes" if emp_checkin["IN"] else "No",
-                "checked_out": "Yes" if emp_checkin["OUT"] else "No"
+                "checked_in": ('<span style="color:green;">Yes</span>' if emp_checkin["IN"]
+                                else '<span style="color:red;">No</span>'),
+                "checked_out": ('<span style="color:green;">Yes</span>' if emp_checkin["OUT"]
+                                else '<span style="color:red;">No</span>'),
+
             })
 
     columns = [
