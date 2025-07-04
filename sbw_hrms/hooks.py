@@ -158,12 +158,6 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-scheduler_events = {
-    "daily": [
-        "sbw_hrms.public.py.shift_type.update_payroll_dates",
-        "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin",
-    ]
-}
 
 scheduler_events = {
     "update_repeat_acknowledgement": {
@@ -171,6 +165,10 @@ scheduler_events = {
             "sbw_hrms.sbw_hrms.doctype.acknowledgement.acknowledgement.update_repeat_acknowledgement"
         ]
     },
+    "daily": [
+        "sbw_hrms.public.py.shift_type.update_payroll_dates",
+        "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin",
+    ],
     # "all": [
     # 	"sbw_hrms.tasks.all"
     # ],

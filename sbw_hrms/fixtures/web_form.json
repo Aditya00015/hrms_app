@@ -32,7 +32,7 @@
   "meta_description": null,
   "meta_image": null,
   "meta_title": null,
-  "modified": "2025-06-30 17:58:27.355653",
+  "modified": "2025-06-30 18:53:22.469858",
   "module": "HR",
   "name": "job-application",
   "payment_button_help": null,
@@ -57,7 +57,7 @@
     "fieldname": "job_title",
     "fieldtype": "Link",
     "hidden": 0,
-    "label": "Job Opening",
+    "label": "Apply For",
     "mandatory_depends_on": null,
     "max_length": 0,
     "max_value": 0,
@@ -68,7 +68,7 @@
     "precision": "",
     "read_only": 0,
     "read_only_depends_on": null,
-    "reqd": 0,
+    "reqd": 1,
     "show_in_filter": 0
    },
    {
