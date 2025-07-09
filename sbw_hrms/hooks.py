@@ -167,7 +167,7 @@ scheduler_events = {
     },
     "daily": [
         "sbw_hrms.public.py.shift_type.update_payroll_dates",
-        "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin",
+        # "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin",
     ],
     # "all": [
     # 	"sbw_hrms.tasks.all"
