@@ -124,17 +124,4 @@ def update_payroll_dates():
 
 
 
-def update_last_sync_of_checkin():
-    # Get today's date
-    today = getdate()
-
-    end_of_today = datetime.combine(today, datetime.max.time()).replace(microsecond=0)
-
-    shift_types = frappe.db.get_all("Shift Type", pluck="name", filters={"enable_auto_attendance": 1})
-
-    for name in shift_types:
-        frappe.db.set_value("Shift Type", name, "last_sync_of_checkin", end_of_today)
-
-    frappe.db.commit()
-    frappe.logger().info(f"Shift Type sync updated to {end_of_today}")
 
