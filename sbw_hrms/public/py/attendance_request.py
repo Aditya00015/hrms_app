@@ -6,6 +6,17 @@ from hrms.hr.doctype.attendance_request.attendance_request import AttendanceRequ
 class CustomAttendanceRequest(AttendanceRequest):
     def validate(self):
         super().validate()
+        if self.custom_time and self.shift:
+            shift_doc = frappe.get_doc("Shift Type", self.shift)
+            working_threshold = shift_doc.custom_working_hours_threshold_for_present_day or 0
+
+            if self.custom_time > working_threshold:
+                frappe.throw(
+                    _("Entered time ({0} hrs) exceeds the allowed working hour threshold ({1} hrs) for shift '{2}'.").format(
+                        self.custom_time, working_threshold, self.shift
+                    ),
+                    title=_("Invalid Working Time")
+                )
         if self.reason == "Early Leave/Late Arrive":
             self.check_early_leave_limit()
             self.ensure_same_date_for_early_leave()
