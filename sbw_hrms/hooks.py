@@ -49,6 +49,7 @@ doctype_js = {
     "Appointment": "public/js/appointment.js",
     "Salary Structure Assignment": "public/js/salary_structure_assignment.js",
     "Job Offer": "public/js/job_offer.js",
+    "Interview": "public/js/interview.js",
 }
 
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
