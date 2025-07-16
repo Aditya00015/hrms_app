@@ -264,15 +264,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2024-12-25 14:51:10.267622",
-  "name": "Draft",
-  "style": "",
-  "workflow_state_name": "Draft"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2017-05-12 16:50:35.835340",
   "name": "Cheque Deducted",
   "style": "Success",
@@ -322,5 +313,14 @@
   "name": "Cheque Issued",
   "style": "Info",
   "workflow_state_name": "Cheque Issued"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-25 14:51:10.267622",
+  "name": "Draft",
+  "style": "",
+  "workflow_state_name": "Draft"
  }
 ]
