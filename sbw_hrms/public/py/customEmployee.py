@@ -7,41 +7,44 @@ from frappe.model.mapper import get_mapped_doc
 class CustomEmployees(Employee):
     pass
   
-@frappe.whitelist()
-def salary_structure_assignment(source_name):
-    employee = frappe.get_doc("Employee", source_name)
+# @frappe.whitelist()
+# def salary_structure_assignment(source_name):
+#     employee = frappe.get_doc("Employee", source_name)
 
-    if not employee.custom_salary_structure or not employee.ctc:
-        frappe.throw(
-            "Please ensure 'Custom Salary Structure' and 'CTC' are filled in Employee record."
-        )
+#     if not employee.custom_salary_structure or not employee.ctc:
+#         frappe.throw(
+#             "Please ensure 'Custom Salary Structure' and 'CTC' are filled in Employee record."
+#         )
 
-    # Fetch the percentage of basic from the Salary Structure
-    percentage = (
-        frappe.db.get_value(
-            "Salary Structure",
-            employee.custom_salary_structure,
-            "custom_percentage_of_basic",
-        )
-        or 0
-    )
+#     # Fetch the percentage of basic from the Salary Structure
+#     percentage = (
+#         frappe.db.get_value(
+#             "Salary Structure",
+#             employee.custom_salary_structure,
+#             "custom_percentage_of_basic",
+#         )
+#         or 0
+#     )
 
-    # Calculate base
-    base = (employee.ctc * (percentage / 100)) / 12
+#     # Calculate base
+#     base = (employee.ctc * (percentage / 100)) / 12
 
-    assignment = frappe.new_doc("Salary Structure Assignment")
-    assignment.employee = employee.name
-    assignment.salary_structure = employee.custom_salary_structure
-    assignment.custom_cost_to_company = employee.ctc
-    assignment.from_date = employee.date_of_joining
-    assignment.base = round(base, 2)
+#     assignment = frappe.new_doc("Salary Structure Assignment")
+#     assignment.employee = employee.name
+#     assignment.salary_structure = employee.custom_salary_structure
+#     assignment.custom_cost_to_company = employee.ctc
+#     assignment.from_date = employee.date_of_joining
+#     assignment.base = round(base, 2)
 
-    assignment.insert()
-    assignment.submit()
+#     assignment.insert()
+#     assignment.submit()
 
-    return {
-        "message": f"Salary Structure Assignment to {assignment.employee} successfully."
-    }
+#     return {
+#         "message": f"Salary Structure Assignment to {assignment.employee} successfully."
+#     }
+
+
+
 
 
 # def disable_user_salesperson(doc ,method):

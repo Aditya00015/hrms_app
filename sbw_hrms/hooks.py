@@ -49,6 +49,7 @@ doctype_js = {
     "Appointment": "public/js/appointment.js",
     "Salary Structure Assignment": "public/js/salary_structure_assignment.js",
     "Job Offer": "public/js/job_offer.js",
+    "Interview": "public/js/interview.js",
 }
 
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
@@ -141,6 +142,8 @@ override_doctype_class = {
     "Appointment": "sbw_hrms.public.py.appointment.customAppointment",
     "Employee": "sbw_hrms.public.py.customEmployee.CustomEmployees",
     "Job Offer": "sbw_hrms.public.py.job_offer.CustomJobOffer",
+    "Shift Type": "sbw_hrms.public.py.shift_type.CustomShiftType",
+    "Attendance Request": "sbw_hrms.public.py.attendance_request.CustomAttendanceRequest",
 }
 
 # Document Events
@@ -156,23 +159,33 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"sbw_hrms.tasks.all"
-# 	],
-# 	"daily": [
-# 		"sbw_hrms.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"sbw_hrms.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"sbw_hrms.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"sbw_hrms.tasks.monthly"
-# 	],
-# }
+
+scheduler_events = {
+    "update_repeat_acknowledgement": {
+        "0 7 * * *": [
+            "sbw_hrms.sbw_hrms.doctype.acknowledgement.acknowledgement.update_repeat_acknowledgement"
+        ]
+    },
+    "daily": [
+        "sbw_hrms.public.py.shift_type.update_payroll_dates",
+        # "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin",
+    ],
+    # "all": [
+    # 	"sbw_hrms.tasks.all"
+    # ],
+    # 	"daily": [
+    # 		"sbw_hrms.tasks.daily"
+    # 	],
+    # 	"hourly": [
+    # 		"sbw_hrms.tasks.hourly"
+    # 	],
+    # 	"weekly": [
+    # 		"sbw_hrms.tasks.weekly"
+    # 	],
+    # 	"monthly": [
+    # 		"sbw_hrms.tasks.monthly"
+    # 	],
+}
 
 # Testing
 # -------
@@ -265,4 +278,20 @@ fixtures = [
         "dt": "Workflow State",
     },
     {"dt": "Terms and Conditions", "filters": [["title", "=", "ANNEXURE - B"]]},
+    {
+        "dt": "Custom DocPerm",
+        "filters": [
+            [
+                "role",
+                "in",
+                ["Appointment User", "Appointment Approval", "Front Desk Executive"],
+            ]
+        ],
+    },
+    {
+        "dt": "Role",
+        "filters": [["role_name", "in", ["Appointment User", "Appointment Approval"]]],
+    },
+    {"dt": "Web Form", "filters": [["title", "in", ["Candidate`s Information"]]]},
+    {"dt": "Workspace", "filters": [["title", "=", "Recruitment"]]},
 ]
