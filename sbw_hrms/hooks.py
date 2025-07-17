@@ -151,9 +151,9 @@ override_doctype_class = {
 # Hook on document methods and events
 
 doc_events = {
-    #  "Employee": {
-    #     "validate": "sbw_hrms.public.py.customEmployee.disable_user_salesperson"
-    # },
+     "Employee": {
+        "validate": "sbw_hrms.public.py.customEmployee.enqueue_sales_person_sync"
+    },
 }
 
 # Scheduled Tasks
