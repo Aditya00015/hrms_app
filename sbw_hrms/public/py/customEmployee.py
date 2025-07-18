@@ -7,41 +7,41 @@ from frappe.model.mapper import get_mapped_doc
 class CustomEmployees(Employee):
     pass
   
-# @frappe.whitelist()
-# def salary_structure_assignment(source_name):
-#     employee = frappe.get_doc("Employee", source_name)
+@frappe.whitelist()
+def salary_structure_assignment(source_name):
+    employee = frappe.get_doc("Employee", source_name)
 
-#     if not employee.custom_salary_structure or not employee.ctc:
-#         frappe.throw(
-#             "Please ensure 'Custom Salary Structure' and 'CTC' are filled in Employee record."
-#         )
+    if not employee.custom_salary_structure or not employee.ctc:
+        frappe.throw(
+            "Please ensure 'Custom Salary Structure' and 'CTC' are filled in Employee record."
+        )
 
-#     # Fetch the percentage of basic from the Salary Structure
-#     percentage = (
-#         frappe.db.get_value(
-#             "Salary Structure",
-#             employee.custom_salary_structure,
-#             "custom_percentage_of_basic",
-#         )
-#         or 0
-#     )
+    # Fetch the percentage of basic from the Salary Structure
+    percentage = (
+        frappe.db.get_value(
+            "Salary Structure",
+            employee.custom_salary_structure,
+            "custom_percentage_of_basic",
+        )
+        or 0
+    )
 
-#     # Calculate base
-#     base = (employee.ctc * (percentage / 100)) / 12
+    # Calculate base
+    base = (employee.ctc * (percentage / 100)) / 12
 
-#     assignment = frappe.new_doc("Salary Structure Assignment")
-#     assignment.employee = employee.name
-#     assignment.salary_structure = employee.custom_salary_structure
-#     assignment.custom_cost_to_company = employee.ctc
-#     assignment.from_date = employee.date_of_joining
-#     assignment.base = round(base, 2)
+    assignment = frappe.new_doc("Salary Structure Assignment")
+    assignment.employee = employee.name
+    assignment.salary_structure = employee.custom_salary_structure
+    assignment.custom_cost_to_company = employee.ctc
+    assignment.from_date = employee.date_of_joining
+    assignment.base = round(base, 2)
 
-#     assignment.insert()
-#     assignment.submit()
+    assignment.insert()
+    assignment.submit()
 
-#     return {
-#         "message": f"Salary Structure Assignment to {assignment.employee} successfully."
-#     }
+    return {
+        "message": f"Salary Structure Assignment to {assignment.employee} successfully."
+    }
 
 
 
@@ -108,3 +108,76 @@ class CustomEmployees(Employee):
 #         frappe.throw("CustomEmployees")
 #         # self.update_employee_appointment()
 #         # super().validate()
+
+
+import frappe
+
+def enqueue_sales_person_sync(doc, method):
+    frappe.enqueue(
+        method="sbw_hrms.public.py.customEmployee.process_sales_person_sync",
+        doc=doc
+    )
+
+def process_sales_person_sync(doc):
+    doc = frappe.get_doc("Employee", doc.get("name"))  # Re-fetch full doc
+
+    # Skip if no employee name
+    if not doc.name:
+        return
+
+    if not frappe.db.exists("Sales Person", {"employee": doc.name}):
+        create_sales_person_if_needed(doc)
+
+    # Compare with previous version to detect manager change
+    old_doc = doc.get_doc_before_save()
+    if old_doc and doc.reports_to != old_doc.reports_to:
+        update_parent_sales_person(doc)
+
+def create_sales_person_if_needed(doc):
+    if not doc.designation:
+        return
+
+    designation = frappe.get_value("Designation", doc.designation, 
+        ["custom_is_salesperson", "custom_is_parent_sales_person"], as_dict=True)
+
+    if not designation or not designation.custom_is_salesperson:
+        return
+
+    parent_sales_person = frappe.db.get_value("Sales Person", {"employee": doc.reports_to}, "name")
+
+    sales_person = frappe.get_doc({
+        "doctype": "Sales Person",
+        "sales_person_name": doc.employee_name,
+        "parent_sales_person": parent_sales_person or "",
+        "employee": doc.name,
+        "is_group": 1 if designation.custom_is_parent_sales_person else 0
+    })
+    sales_person.insert(ignore_permissions=True)
+    frappe.db.commit()
+
+    create_user_permission_if_applicable(doc.user_id, sales_person.name, designation.custom_is_salesperson)
+
+def update_parent_sales_person(doc):
+    parent_sales_person = frappe.db.get_value("Sales Person", {"employee": doc.reports_to}, "name")
+    if not parent_sales_person:
+        return
+
+    child_sales_person = frappe.db.get_value("Sales Person", {"employee": doc.name}, "name")
+    if not child_sales_person:
+        return
+
+    frappe.db.set_value("Sales Person", child_sales_person, "parent_sales_person", parent_sales_person)
+    frappe.db.commit()
+
+def create_user_permission_if_applicable(user_id, sales_person_name, is_salesperson):
+    if not is_salesperson or not user_id:
+        return
+
+    if not frappe.db.exists("User Permission", {"user": user_id, "allow": "Sales Person", "for_value": sales_person_name}):
+        frappe.get_doc({
+            "doctype": "User Permission",
+            "user": user_id,
+            "allow": "Sales Person",
+            "for_value": sales_person_name
+        }).insert(ignore_permissions=True)
+        frappe.db.commit()
