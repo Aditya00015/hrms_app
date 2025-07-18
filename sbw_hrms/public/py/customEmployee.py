@@ -115,9 +115,6 @@ import frappe
 def enqueue_sales_person_sync(doc, method):
     frappe.enqueue(
         method="sbw_hrms.public.py.customEmployee.process_sales_person_sync",
-        queue='default',
-        timeout=300,
-        is_async=True,
         doc=doc
     )
 
