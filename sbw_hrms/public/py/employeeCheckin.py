@@ -133,8 +133,10 @@ class CustomEmployeeCheckin(EmployeeCheckin):
         #     ).insert(ignore_permissions=True)
 
     def validate(self):
+        super().validate()
         employee = frappe.get_doc("Employee", self.employee)
 
+        print("fetch_shift_employee \n\n\n\n\n\n\n\n\n\n\n",)
         if employee.designation:
             designation = frappe.get_doc("Designation", employee.designation)
             if not designation.custom_location_binding:
@@ -181,4 +183,4 @@ class CustomEmployeeCheckin(EmployeeCheckin):
                 frappe.msgprint(
                     _("Checkin Error: You are not within the Branch location.")
                 )
-        super().validate()
+        
