@@ -136,7 +136,6 @@ class CustomEmployeeCheckin(EmployeeCheckin):
         super().validate()
         employee = frappe.get_doc("Employee", self.employee)
 
-        print("fetch_shift_employee \n\n\n\n\n\n\n\n\n\n\n",)
         if employee.designation:
             designation = frappe.get_doc("Designation", employee.designation)
             if not designation.custom_location_binding:
