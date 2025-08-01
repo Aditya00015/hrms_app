@@ -20,6 +20,7 @@ from hrms.hr.doctype.shift_assignment.shift_assignment import get_employee_shift
 from hrms.utils import get_date_range
 from hrms.utils.holiday_list import get_holiday_dates_between
 
+EMPLOYEE_CHUNK_SIZE = 50
 
 
 class CustomShiftType(ShiftType):
@@ -89,7 +90,58 @@ class CustomShiftType(ShiftType):
             return "Absent", total_working_hours, late_entry, early_exit, in_time, out_time
 
 
+    @frappe.whitelist()
+    def process_auto_attendance(self):
+        if (
+            not cint(self.enable_auto_attendance)
+            or not self.process_attendance_after
+            or not self.last_sync_of_checkin
+        ):
+            return
 
+        logs = self.get_employee_checkins()
+        group_key = lambda x: (x["employee"], x["shift_start"])  # noqa
+        valid_logs = [log for log in logs if log.get("shift_start")]
+        for key, group in groupby(sorted(valid_logs, key=group_key), key=group_key):
+            single_shift_logs = list(group)
+            attendance_date = key[1].date()
+            employee = key[0]
+
+            if not self.should_mark_attendance(employee, attendance_date):
+                continue
+            (
+                attendance_status,
+                working_hours,
+                late_entry,
+                early_exit,
+                in_time,
+                out_time,
+            ) = self.get_attendance(single_shift_logs)
+
+            mark_attendance_and_link_log(
+                single_shift_logs,
+                attendance_status,
+                attendance_date,
+                working_hours,
+                late_entry,
+                early_exit,
+                in_time,
+                out_time,
+                self.name,
+            )
+
+        # commit after processing checkin logs to avoid losing progress
+        frappe.db.commit()  # nosemgrep
+
+        assigned_employees = self.get_assigned_employees(self.process_attendance_after, True)
+        # mark absent in batches & commit to avoid losing progress since this tries to process remaining attendance
+        # right from "Process Attendance After" to "Last Sync of Checkin"
+        for batch in create_batch(assigned_employees, EMPLOYEE_CHUNK_SIZE):
+            for employee in batch:
+                self.mark_absent_for_dates_with_no_attendance(employee)
+                self.mark_absent_for_half_day_dates(employee)
+
+            frappe.db.commit()  # nosemgrep
 
 
 
