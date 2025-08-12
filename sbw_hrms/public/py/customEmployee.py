@@ -6,7 +6,8 @@ from frappe.model.mapper import get_mapped_doc
 
 class CustomEmployees(Employee):
     pass
-  
+
+
 @frappe.whitelist()
 def salary_structure_assignment(source_name):
     employee = frappe.get_doc("Employee", source_name)
@@ -44,7 +45,121 @@ def salary_structure_assignment(source_name):
     }
 
 
+import frappe
+from frappe.utils import today, add_days, getdate, now
 
+
+def auto_assign_leads_round_robin():
+    """
+    Auto-create ToDo for Leads created yesterday,
+    assigning them to eligible Telecaller employees in round robin order.
+    """
+    yesterday = add_days(today(), -1)
+    # yesterday = "2025-06-11"
+
+    leads = frappe.get_all(
+        "Lead",
+        filters={
+            "creation": ["between", [f"{yesterday} 00:00:00", f"{yesterday} 23:59:59"]],
+            "status": "Lead",
+        },
+        fields=["name", "lead_name", "email_id", "phone"],
+    )
+    if not leads:
+        frappe.logger().info("No leads found for yesterday.")
+        return
+
+    eligible_users = get_eligible_telecallers()
+
+    if not eligible_users:
+        frappe.log_error(
+            "No eligible Telecaller users found for lead assignment", "Lead Round Robin"
+        )
+        return
+
+    user_index = 0
+    for lead in leads:
+        assigned_user = eligible_users[user_index % len(eligible_users)]
+        create_todo_for_lead(lead, assigned_user)
+        user_index += 1
+
+    frappe.logger().info(
+        f"Assigned {len(leads)} leads to {len(eligible_users)} telecallers."
+    )
+
+
+def get_eligible_telecallers():
+    """Return list of eligible Telecaller user IDs for assignment."""
+    today_date = getdate(today())
+    eligible_users = []
+
+    telecaller_users = frappe.get_all(
+        "Has Role",
+        filters={"role": "Telecaller", "parenttype": "User"},
+        fields=["parent"],
+    )
+    telecaller_user_ids = [u.parent for u in telecaller_users]
+
+    if not telecaller_user_ids:
+        return []
+
+    employees = frappe.get_all(
+        "Employee",
+        filters={"status": "Active", "user_id": ["in", telecaller_user_ids]},
+        fields=["name", "user_id", "holiday_list"],
+    )
+
+    for emp in employees:
+        if not emp.holiday_list:
+            continue
+
+        holiday = frappe.get_all(
+            "Holiday",
+            filters={"parent": emp.holiday_list, "holiday_date": today_date},
+            limit=1,
+        )
+        if holiday:
+            continue
+
+        leave = frappe.get_all(
+            "Leave Application",
+            filters={
+                "employee": emp.name,
+                "status": "Approved",
+                "from_date": ["<=", today_date],
+                "to_date": [">=", today_date],
+            },
+            fields=["half_day"],
+            limit=1,
+        )
+        if leave:
+            if not leave[0].half_day:
+                continue
+
+        eligible_users.append(emp.user_id)
+
+    return eligible_users
+
+
+def create_todo_for_lead(lead, user):
+    """Create a ToDo for a given lead and user."""
+    todo = frappe.get_doc(
+        {
+            "doctype": "ToDo",
+            "owner": user,
+            "description": f"Follow up with Lead: {lead.lead_name} ({lead.name})",
+            "reference_type": "Lead",
+            "reference_name": lead.name,
+            "role": "Telecaller",
+            "allocated_to": user,
+            "assigned_by": frappe.session.user,
+            "status": "Open",
+            "priority": "Medium",
+            "date": today(),
+        }
+    )
+    todo.insert(ignore_permissions=True)
+    frappe.db.commit()
 
 
 # def disable_user_salesperson(doc ,method):
@@ -112,11 +227,12 @@ def salary_structure_assignment(source_name):
 
 import frappe
 
+
 def enqueue_sales_person_sync(doc, method):
     frappe.enqueue(
-        method="sbw_hrms.public.py.customEmployee.process_sales_person_sync",
-        doc=doc
+        method="sbw_hrms.public.py.customEmployee.process_sales_person_sync", doc=doc
     )
+
 
 def process_sales_person_sync(doc):
     doc = frappe.get_doc("Employee", doc.get("name"))  # Re-fetch full doc
@@ -133,51 +249,75 @@ def process_sales_person_sync(doc):
     if old_doc and doc.reports_to != old_doc.reports_to:
         update_parent_sales_person(doc)
 
+
 def create_sales_person_if_needed(doc):
     if not doc.designation:
         return
 
-    designation = frappe.get_value("Designation", doc.designation, 
-        ["custom_is_salesperson", "custom_is_parent_sales_person"], as_dict=True)
+    designation = frappe.get_value(
+        "Designation",
+        doc.designation,
+        ["custom_is_salesperson", "custom_is_parent_sales_person"],
+        as_dict=True,
+    )
 
     if not designation or not designation.custom_is_salesperson:
         return
 
-    parent_sales_person = frappe.db.get_value("Sales Person", {"employee": doc.reports_to}, "name")
+    parent_sales_person = frappe.db.get_value(
+        "Sales Person", {"employee": doc.reports_to}, "name"
+    )
 
-    sales_person = frappe.get_doc({
-        "doctype": "Sales Person",
-        "sales_person_name": doc.employee_name,
-        "parent_sales_person": parent_sales_person or "",
-        "employee": doc.name,
-        "is_group": 1 if designation.custom_is_parent_sales_person else 0
-    })
+    sales_person = frappe.get_doc(
+        {
+            "doctype": "Sales Person",
+            "sales_person_name": doc.employee_name,
+            "parent_sales_person": parent_sales_person or "",
+            "employee": doc.name,
+            "is_group": 1 if designation.custom_is_parent_sales_person else 0,
+        }
+    )
     sales_person.insert(ignore_permissions=True)
     frappe.db.commit()
 
-    create_user_permission_if_applicable(doc.user_id, sales_person.name, designation.custom_is_salesperson)
+    create_user_permission_if_applicable(
+        doc.user_id, sales_person.name, designation.custom_is_salesperson
+    )
+
 
 def update_parent_sales_person(doc):
-    parent_sales_person = frappe.db.get_value("Sales Person", {"employee": doc.reports_to}, "name")
+    parent_sales_person = frappe.db.get_value(
+        "Sales Person", {"employee": doc.reports_to}, "name"
+    )
     if not parent_sales_person:
         return
 
-    child_sales_person = frappe.db.get_value("Sales Person", {"employee": doc.name}, "name")
+    child_sales_person = frappe.db.get_value(
+        "Sales Person", {"employee": doc.name}, "name"
+    )
     if not child_sales_person:
         return
 
-    frappe.db.set_value("Sales Person", child_sales_person, "parent_sales_person", parent_sales_person)
+    frappe.db.set_value(
+        "Sales Person", child_sales_person, "parent_sales_person", parent_sales_person
+    )
     frappe.db.commit()
+
 
 def create_user_permission_if_applicable(user_id, sales_person_name, is_salesperson):
     if not is_salesperson or not user_id:
         return
 
-    if not frappe.db.exists("User Permission", {"user": user_id, "allow": "Sales Person", "for_value": sales_person_name}):
-        frappe.get_doc({
-            "doctype": "User Permission",
-            "user": user_id,
-            "allow": "Sales Person",
-            "for_value": sales_person_name
-        }).insert(ignore_permissions=True)
+    if not frappe.db.exists(
+        "User Permission",
+        {"user": user_id, "allow": "Sales Person", "for_value": sales_person_name},
+    ):
+        frappe.get_doc(
+            {
+                "doctype": "User Permission",
+                "user": user_id,
+                "allow": "Sales Person",
+                "for_value": sales_person_name,
+            }
+        ).insert(ignore_permissions=True)
         frappe.db.commit()
