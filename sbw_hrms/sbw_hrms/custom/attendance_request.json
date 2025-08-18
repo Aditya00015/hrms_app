@@ -503,29 +503,6 @@
    "property_type": "Text",
    "row_name": null,
    "value": "Work From Home\nOn Duty\nEarly Leave\nLate Arrive\nOutside Of Office\nOffice Meeting"
-  },
-  {
-   "_assign": null,
-   "_comments": null,
-   "_liked_by": null,
-   "_user_tags": null,
-   "creation": "2025-08-14 12:41:20.400876",
-   "default_value": null,
-   "doc_type": "Attendance Request",
-   "docstatus": 0,
-   "doctype_or_field": "DocField",
-   "field_name": "shift",
-   "idx": 0,
-   "is_system_generated": 0,
-   "modified": "2025-08-14 12:41:20.400876",
-   "modified_by": "Administrator",
-   "module": null,
-   "name": "Attendance Request-shift-hidden",
-   "owner": "Administrator",
-   "property": "hidden",
-   "property_type": "Check",
-   "row_name": null,
-   "value": "1"
   }
  ],
  "sync_on_migrate": 1

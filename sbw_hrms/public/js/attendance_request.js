@@ -7,9 +7,25 @@ function debounceValidate(fieldname, callback, delay = 500) {
     }, delay);
 }
 
-
-
 frappe.ui.form.on('Attendance Request', {
+    employee: function(frm) {
+        if (frm.doc.employee && frm.doc.from_date) {
+            frappe.call({
+                method: "sbw_hrms.public.py.attendance_request.get_employee_shift",
+                args: {
+                    employee: frm.doc.employee,
+                },
+                callback: function(r) {
+                    if (r.message) {
+                        frm.set_value("shift", r.message);
+                    } else {
+                        frm.set_value("shift", "");
+                        frappe.msgprint(__("No valid shift found for this employee."));
+                    }
+                }
+            });
+        }
+    },
     custom_full_day: function (frm) {
         frm.set_value('custom_from_time', '');
         frm.set_value('custom_to_time', '');
@@ -69,7 +85,6 @@ frappe.ui.form.on('Attendance Request', {
     custom_to_time: function (frm) {
         frm.trigger("calculate_duration_hours");
 
-
         if (!frm.doc.custom_to_time) return;
 
         if (frm.doc.custom_from_time) {
@@ -105,21 +120,19 @@ frappe.ui.form.on('Attendance Request', {
             let to = frappe.datetime.str_to_obj(frm.doc.to_date);
 
             if (frappe.datetime.obj_to_str(from) !== frappe.datetime.obj_to_str(to)) {
-                // Multiple days → hide time fields and calculate days
                 frm.set_df_property("custom_from_time", "hidden", 1);
                 frm.set_df_property("custom_to_time", "hidden", 1);
                 frm.set_df_property("custom_full_day", "hidden", 1);
 
-                let days = frappe.datetime.get_day_diff(to, from) + 1; // inclusive
+                let days = frappe.datetime.get_day_diff(to, from) + 1; 
                 console.log(days);
 
                 if (days < 0) {
                     frm.set_value("custom_duration", "");
-                    return; // Don't set negative value
+                    return; 
                 }
                 frm.set_value("custom_duration", days + " Days");
             } else {
-                // Same day → show time fields and clear duration until times selected
                 frm.set_df_property("custom_from_time", "hidden", 0);
                 frm.set_df_property("custom_to_time", "hidden", 0);
                 frm.set_df_property("custom_full_day", "hidden", 0);
@@ -140,7 +153,7 @@ frappe.ui.form.on('Attendance Request', {
 
             if (diff_hours < 0) {
                 frm.set_value("custom_duration", "");
-                return; // Don't set negative value
+                return;
             }
 
             frm.set_value("custom_duration", diff_hours + " Hours");
