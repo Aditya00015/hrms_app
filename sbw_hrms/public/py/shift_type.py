@@ -6,17 +6,28 @@ from itertools import groupby
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import add_days, cint, create_batch, get_datetime, get_time, getdate, time_diff
+from frappe.utils import (
+    add_days,
+    cint,
+    create_batch,
+    get_datetime,
+    get_time,
+    getdate,
+    time_diff,
+)
 
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 from erpnext.setup.doctype.holiday_list.holiday_list import is_holiday
 
 from hrms.hr.doctype.attendance.attendance import mark_attendance
 from hrms.hr.doctype.employee_checkin.employee_checkin import (
-	calculate_working_hours,
-	mark_attendance_and_link_log,
+    calculate_working_hours,
+    mark_attendance_and_link_log,
 )
-from hrms.hr.doctype.shift_assignment.shift_assignment import get_employee_shift, get_shift_details
+from hrms.hr.doctype.shift_assignment.shift_assignment import (
+    get_employee_shift,
+    get_shift_details,
+)
 from hrms.utils import get_date_range
 from hrms.utils.holiday_list import get_holiday_dates_between
 
@@ -31,7 +42,7 @@ class CustomShiftType(ShiftType):
         total_working_hours, in_time, out_time = calculate_working_hours(
             logs,
             self.determine_check_in_and_check_out,
-            self.working_hours_calculation_based_on
+            self.working_hours_calculation_based_on,
         )
 
         late_entry_grace = timedelta(minutes=cint(self.late_entry_grace_period or 0))
@@ -46,17 +57,24 @@ class CustomShiftType(ShiftType):
         payroll_end = hr_settings.payroll_end_date
 
         # ----------------- LATE ENTRY ----------------- #
-        previous_late_entries = frappe.db.get_all(
-            "Attendance",
-            filters={
-                "employee": logs[0].employee,
-                "status":"Present",
-                "early_exit": 1,
-                "working_hours": ["<", self.custom_working_hours_threshold_for_present_day],
-                "attendance_date": ["between", [payroll_start, payroll_end]],
-                "docstatus": 1
-            }
-        ) or []	
+        previous_late_entries = (
+            frappe.db.get_all(
+                "Attendance",
+                filters={
+                    "employee": logs[0].employee,
+                    "status": "Present",
+                    # "early_exit": 1,
+                    "working_hours": [
+                        "<",
+                        self.custom_working_hours_threshold_for_present_day,
+                    ],
+                    "attendance_date": ["between", [payroll_start, payroll_end]],
+                    "docstatus": 1,
+                },
+                order_by="attendance_date asc",
+            )
+            or []
+        )
 
         if cint(self.enable_late_entry_marking) and in_time:
             if in_time > logs[0].shift_start + late_entry_grace:
@@ -67,28 +85,89 @@ class CustomShiftType(ShiftType):
         if cint(self.enable_early_exit_marking) and out_time:
             if out_time < (logs[0].shift_end - early_exit_grace):
                 early_exit = True
-            elif out_time >= (logs[0].shift_end - early_exit_grace) and remaining_hours <= grace_hours and remaining_hours > 0:
+            elif (
+                out_time >= (logs[0].shift_end - early_exit_grace)
+                and remaining_hours <= grace_hours
+                and remaining_hours > 0
+            ):
                 early_exit = True
-        print("previous_late_entries \n\n\n\n\n\n\n\n\n\n", previous_late_entries , len(previous_late_entries)) 
+
 
         # ----------------- LATE ENTRY CASE ----------------- #
-        if len(previous_late_entries) < 3:
-            if total_working_hours >= required_hours or total_working_hours < required_hours:
-                return "Present", total_working_hours, late_entry, early_exit, in_time, out_time
-            elif self.working_hours_threshold_for_half_day and total_working_hours >= self.working_hours_threshold_for_half_day:
-                return "Half Day", total_working_hours, late_entry, early_exit, in_time, out_time
+        if len(previous_late_entries) < 3 and self.working_hours_threshold_for_half_day and total_working_hours >= self.working_hours_threshold_for_half_day:
+         # For first 3 occurrences → always Present
+            return (
+                "Present",
+                total_working_hours,
+                late_entry,
+                early_exit,
+                in_time,
+                out_time,
+            )
+        else:
+            # After 3 → apply normal rules
+            if total_working_hours >= required_hours:
+                return (
+                    "Present",
+                    total_working_hours,
+                    late_entry,
+                    early_exit,
+                    in_time,
+                    out_time,
+                )
+            elif (
+                self.working_hours_threshold_for_half_day
+                and total_working_hours >= self.working_hours_threshold_for_half_day
+            ):
+                return (
+                    "Half Day",
+                    total_working_hours,
+                    late_entry,
+                    early_exit,
+                    in_time,
+                    out_time,
+                )
             else:
-                return "Absent", total_working_hours, late_entry, early_exit, in_time, out_time
-            
+                return (
+                    "Absent",
+                    total_working_hours,
+                    late_entry,
+                    early_exit,
+                    in_time,
+                    out_time,
+                )
 
         # ----------------- FINAL STATUS ----------------- #
         if total_working_hours >= required_hours:
-            return "Present", total_working_hours, late_entry, early_exit, in_time, out_time
-        elif self.working_hours_threshold_for_half_day and total_working_hours >= self.working_hours_threshold_for_half_day:
-            return "Half Day", total_working_hours, late_entry, early_exit, in_time, out_time
+            return (
+                "Present",
+                total_working_hours,
+                late_entry,
+                early_exit,
+                in_time,
+                out_time,
+            )
+        elif (
+            self.working_hours_threshold_for_half_day
+            and total_working_hours >= self.working_hours_threshold_for_half_day
+        ):
+            return (
+                "Half Day",
+                total_working_hours,
+                late_entry,
+                early_exit,
+                in_time,
+                out_time,
+            )
         else:
-            return "Absent", total_working_hours, late_entry, early_exit, in_time, out_time
-
+            return (
+                "Absent",
+                total_working_hours,
+                late_entry,
+                early_exit,
+                in_time,
+                out_time,
+            )
 
     @frappe.whitelist()
     def process_auto_attendance(self):
@@ -133,7 +212,9 @@ class CustomShiftType(ShiftType):
         # commit after processing checkin logs to avoid losing progress
         frappe.db.commit()  # nosemgrep
 
-        assigned_employees = self.get_assigned_employees(self.process_attendance_after, True)
+        assigned_employees = self.get_assigned_employees(
+            self.process_attendance_after, True
+        )
         # mark absent in batches & commit to avoid losing progress since this tries to process remaining attendance
         # right from "Process Attendance After" to "Last Sync of Checkin"
         for batch in create_batch(assigned_employees, EMPLOYEE_CHUNK_SIZE):
@@ -144,14 +225,10 @@ class CustomShiftType(ShiftType):
             frappe.db.commit()  # nosemgrep
 
 
-
-
-
-
-
 import frappe
 from frappe.utils import getdate, nowdate
 from dateutil.relativedelta import relativedelta
+
 
 def update_payroll_dates():
     hr_settings = frappe.get_single("HR Settings")
@@ -173,7 +250,3 @@ def update_payroll_dates():
         hr_settings.payroll_end_date = new_end
         hr_settings.save()
         frappe.db.commit()
-
-
-
-
