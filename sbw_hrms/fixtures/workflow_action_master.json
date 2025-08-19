@@ -2,6 +2,20 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
+  "modified": "2025-07-24 12:41:40.795974",
+  "name": "End Journey",
+  "workflow_action_name": "End Journey"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-24 12:40:59.387232",
+  "name": "Start Journey",
+  "workflow_action_name": "Start Journey"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
   "modified": "2025-01-23 16:15:33.483976",
   "name": "Meeting Done",
   "workflow_action_name": "Meeting Done"
@@ -47,6 +61,27 @@
   "modified": "2025-02-14 12:32:15.952402",
   "name": "Meeting End",
   "workflow_action_name": "Meeting End"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-24 16:00:32.863667",
+  "name": "Pending Verification",
+  "workflow_action_name": "Pending Verification"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-24 16:01:45.467804",
+  "name": "Rejected",
+  "workflow_action_name": "Rejected"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-24 16:02:28.953475",
+  "name": "Expired",
+  "workflow_action_name": "Expired"
  },
  {
   "docstatus": 0,

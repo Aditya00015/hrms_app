@@ -3,6 +3,42 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2025-08-06 10:41:38.490037",
+  "name": "Journey Ended",
+  "style": "",
+  "workflow_state_name": "Journey Ended"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-08-06 10:40:45.481433",
+  "name": "Journey Started",
+  "style": "",
+  "workflow_state_name": "Journey Started"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-07-24 12:39:04.898437",
+  "name": "End Journey",
+  "style": "",
+  "workflow_state_name": "End Journey"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-07-24 12:38:43.276885",
+  "name": "Start Journey",
+  "style": "",
+  "workflow_state_name": "Start Journey"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2025-01-23 16:13:30.847142",
   "name": "Meeting Start",
   "style": "",
@@ -70,6 +106,24 @@
   "name": "Meeting Rescheduled",
   "style": "",
   "workflow_state_name": "Meeting Rescheduled"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-07-24 15:59:36.297597",
+  "name": "Pending Verification",
+  "style": "",
+  "workflow_state_name": "Pending Verification"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-07-24 15:59:59.813178",
+  "name": "Expired",
+  "style": "",
+  "workflow_state_name": "Expired"
  },
  {
   "docstatus": 0,
@@ -151,15 +205,6 @@
   "name": "Visitor Checkin",
   "style": "",
   "workflow_state_name": "Visitor Checkin"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "ok-sign",
-  "modified": "2024-07-31 13:04:17.700646",
-  "name": "Approved",
-  "style": "Success",
-  "workflow_state_name": "Approved"
  },
  {
   "docstatus": 0,
@@ -313,6 +358,15 @@
   "name": "Cheque Issued",
   "style": "Info",
   "workflow_state_name": "Cheque Issued"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "ok-sign",
+  "modified": "2024-07-31 13:04:17.700646",
+  "name": "Approved",
+  "style": "Success",
+  "workflow_state_name": "Approved"
  },
  {
   "docstatus": 0,
