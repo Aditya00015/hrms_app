@@ -43,7 +43,6 @@ class Acknowledgement(Document):
                 continue
 
             context = get_context_data(self.for_doctype, user_id, self)
-            print("context \n\n\n\n\n\n\n\n",context)
             
             try:
                 rendered_text = frappe.render_template(

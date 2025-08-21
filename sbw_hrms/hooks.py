@@ -50,6 +50,7 @@ doctype_js = {
     "Salary Structure Assignment": "public/js/salary_structure_assignment.js",
     "Job Offer": "public/js/job_offer.js",
     "Interview": "public/js/interview.js",
+    "Attendance Request": "public/js/attendance_request.js"
 }
 
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
@@ -166,6 +167,11 @@ scheduler_events = {
             "sbw_hrms.sbw_hrms.doctype.acknowledgement.acknowledgement.update_repeat_acknowledgement"
         ]
     },
+    #  "update_repeat_acknowledgement": {
+    #     "20 7 * * *": [
+    #         "sbw_hrms.public.py.customEmployee.auto_assign_leads_round_robin"
+    #     ]
+    # },
     "daily": [
         "sbw_hrms.public.py.shift_type.update_payroll_dates",
         # "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin",
