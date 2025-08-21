@@ -167,11 +167,11 @@ scheduler_events = {
             "sbw_hrms.sbw_hrms.doctype.acknowledgement.acknowledgement.update_repeat_acknowledgement"
         ]
     },
-     "update_repeat_acknowledgement": {
-        "20 7 * * *": [
-            "sbw_hrms.public.py.customEmployee.auto_assign_leads_round_robin"
-        ]
-    },
+    #  "update_repeat_acknowledgement": {
+    #     "20 7 * * *": [
+    #         "sbw_hrms.public.py.customEmployee.auto_assign_leads_round_robin"
+    #     ]
+    # },
     "daily": [
         "sbw_hrms.public.py.shift_type.update_payroll_dates",
         # "sbw_hrms.public.py.shift_type.update_last_sync_of_checkin",
