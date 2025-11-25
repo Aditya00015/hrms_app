@@ -153,7 +153,8 @@ override_doctype_class = {
 
 doc_events = {
      "Employee": {
-        "validate": "sbw_hrms.public.py.customEmployee.enqueue_sales_person_sync"
+        "after_insert": "sbw_hrms.public.py.customEmployee.enqueue_sales_person_sync",
+        "on_update": "sbw_hrms.public.py.customEmployee.enqueue_sales_person_sync",
     },
 }
 
@@ -276,6 +277,7 @@ fixtures = [
     {"dt": "Letter Head"},
     {
         "dt": "Workflow",
+        "filters": [["workflow_name", "in", ["Material Transfer Approval"]]]
     },
     {
         "dt": "Workflow Action Master",
@@ -297,6 +299,10 @@ fixtures = [
     {
         "dt": "Role",
         "filters": [["role_name", "in", ["Appointment User", "Appointment Approval"]]],
+    },
+      {
+        "dt": "Warehouse",
+        "filters": [["name", "in", ["Transit - GMCPL","Sales Person Transit  - GMCPL", "Vehicle Transit - GMCPL"]]],
     },
     {"dt": "Web Form", "filters": [["title", "in", ["Candidate`s Information"]]]},
     {"dt": "Workspace", "filters": [["title", "=", "Recruitment"]]},

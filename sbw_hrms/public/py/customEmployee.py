@@ -226,31 +226,51 @@ def create_todo_for_lead(lead, user):
 
 
 import frappe
+import json
+from frappe.utils import nowdate, nowtime
 
 
 def enqueue_sales_person_sync(doc, method):
+    """Enqueue background job with only Employee name."""
     frappe.enqueue(
-        method="sbw_hrms.public.py.customEmployee.process_sales_person_sync", doc=doc
+        "sbw_hrms.public.py.customEmployee.process_sales_person_sync",
+        doc_name=doc.name,
+        queue="short",
+         enqueue_after_commit=True, 
     )
 
 
-def process_sales_person_sync(doc):
-    doc = frappe.get_doc("Employee", doc.get("name"))  # Re-fetch full doc
+def process_sales_person_sync(doc_name):
+    """Run in background: create Sales Person, warehouse, user permission, update parent."""
 
-    # Skip if no employee name
+    if not doc_name:
+        frappe.log_error("No doc_name passed to process_sales_person_sync",
+                         "Sales Person Sync")
+        return
+
+    # Ensure Employee exists in DB
+    if not frappe.db.exists("Employee", doc_name):
+        frappe.log_error(f"Employee {doc_name} not found in DB",
+                         "Sales Person Sync")
+        return
+
+    # Re-fetch full Employee doc
+    doc = frappe.get_doc("Employee", doc_name)
+
     if not doc.name:
         return
 
+    # Create Sales Person (and Warehouse) if needed
     if not frappe.db.exists("Sales Person", {"employee": doc.name}):
         create_sales_person_if_needed(doc)
 
-    # Compare with previous version to detect manager change
-    old_doc = doc.get_doc_before_save()
-    if old_doc and doc.reports_to != old_doc.reports_to:
-        update_parent_sales_person(doc)
+    # Always try to update parent Sales Person (safe checks inside)
+    update_parent_sales_person(doc)
 
 
 def create_sales_person_if_needed(doc):
+    """Create Sales Person linked to Employee (and its warehouse)."""
+
     if not doc.designation:
         return
 
@@ -264,10 +284,12 @@ def create_sales_person_if_needed(doc):
     if not designation or not designation.custom_is_salesperson:
         return
 
+    # Find parent sales person (manager)
     parent_sales_person = frappe.db.get_value(
         "Sales Person", {"employee": doc.reports_to}, "name"
     )
 
+    # Create Sales Person
     sales_person = frappe.get_doc(
         {
             "doctype": "Sales Person",
@@ -280,12 +302,101 @@ def create_sales_person_if_needed(doc):
     sales_person.insert(ignore_permissions=True)
     frappe.db.commit()
 
+    # Create / attach warehouse for this Sales Person
+    create_or_link_sales_person_warehouse(
+        employee_doc=doc, sales_person_doc=sales_person
+    )
+
+    # Create user permission
     create_user_permission_if_applicable(
         doc.user_id, sales_person.name, designation.custom_is_salesperson
     )
 
 
+def create_or_link_sales_person_warehouse(employee_doc, sales_person_doc):
+    """
+    1. Find 'Sales Person Transit' warehouse for the employee's company.
+    2. Create a child warehouse with name = Sales Person name (if not exists).
+    3. Set that warehouse in Sales Person.custom_warehouse.
+    """
+
+    company = getattr(employee_doc, "company", None)
+    if not company:
+        frappe.log_error(
+            "Employee has no company, cannot create Sales Person warehouse",
+            "Sales Person Warehouse",
+        )
+        return
+
+    # 1️⃣ Find parent warehouse (Sales Person Transit)
+    parent_warehouse = frappe.db.get_value(
+        "Warehouse",
+        {
+            "warehouse_name": "Sales Person Transit",
+            "company": company,
+            "is_group": 1,
+        },
+        "name",
+    )
+
+    if not parent_warehouse:
+        # Fallback: e.g. "Sales Person Transit - GMCPL"
+        parent_warehouse = frappe.db.get_value(
+            "Warehouse",
+            {
+                "name": ["like", "Sales Person Transit%"],
+                "company": company,
+                "is_group": 1,
+            },
+            "name",
+        )
+
+    if not parent_warehouse:
+        frappe.log_error(
+            f"Parent warehouse 'Sales Person Transit' not found for company {company}",
+            "Sales Person Warehouse",
+        )
+        return
+
+    # 2️⃣ Check if a warehouse already exists for this Sales Person
+    existing_warehouse = frappe.db.get_value(
+        "Warehouse",
+        {
+            "warehouse_name": sales_person_doc.sales_person_name,
+            "company": company,
+        },
+        "name",
+    )
+
+    if existing_warehouse:
+        warehouse_name = existing_warehouse
+    else:
+        # Create new leaf warehouse
+        wh = frappe.get_doc(
+            {
+                "doctype": "Warehouse",
+                "warehouse_name": sales_person_doc.sales_person_name,
+                "company": company,
+                "parent_warehouse": parent_warehouse,
+                "is_group": 0,
+            }
+        )
+        wh.insert(ignore_permissions=True)
+        frappe.db.commit()
+        warehouse_name = wh.name
+
+    # 3️⃣ Link warehouse to Sales Person (custom_warehouse)
+    frappe.db.set_value(
+        "Sales Person",
+        sales_person_doc.name,
+        "custom_warehouse",
+        warehouse_name,
+    )
+    frappe.db.commit()
+
+
 def update_parent_sales_person(doc):
+    """Update parent_sales_person on Sales Person based on Employee.reports_to."""
     parent_sales_person = frappe.db.get_value(
         "Sales Person", {"employee": doc.reports_to}, "name"
     )
@@ -305,6 +416,7 @@ def update_parent_sales_person(doc):
 
 
 def create_user_permission_if_applicable(user_id, sales_person_name, is_salesperson):
+    """Create User Permission for Sales Person if needed."""
     if not is_salesperson or not user_id:
         return
 
